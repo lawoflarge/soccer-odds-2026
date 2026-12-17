@@ -1,6 +1,6 @@
 # Soccer Odds 2026
 
-> Soccer Odds 2026 is a free iPhone app that shows the betting-market consensus for every match of the 2026 tournament: win/draw/win probabilities, the most likely scoreline, and goal markets (over/under 2.5 goals, both teams to score), derived from aggregated bookmaker odds with the margin removed. It is independent, takes no bets, and is for entertainment and information only.
+> Soccer Odds 2026 is an independent iPhone app for sports statistics. The tournament ended on July 19, 2026. The app’s fixture feed is empty. The website maintains a dated pregame archive of all 104 matches for information and entertainment.
 
 ## App
 - [Download on the App Store](https://apps.apple.com/us/app/soccer-odds-2026/id6775278722): Free, iOS, Sports.
@@ -15,6 +15,8 @@
 - The result is the market consensus, meaning what the betting market in aggregate expects to happen.
 
 ## Reference pages
+- [Which World Cup games looked closest?](https://soccer-odds-2026.vercel.app/closest-world-cup-2026-matches.html) compares matchups by the difference between their win probabilities in regulation. The smallest gap was 0.8 points for Paraguay and Australia.
+- [All 104 pregame estimates as CSV](https://soccer-odds-2026.vercel.app/world-cup-2026-pregame.csv) includes UTC sample and kickoff times, the three probabilities, goal markets and leading scorelines.
 - [World Cup 2026 groups](https://soccer-odds-2026.vercel.app/world-cup-2026-groups.html): The full draw, all 48 teams in 12 groups, and the market probability split for all 72 group matches.
 - [World Cup 2026 bracket](https://soccer-odds-2026.vercel.app/world-cup-2026-bracket.html): The knockout format and all 32 knockout matches from the round of 32 to the final on 19 July 2026.
 - [World Cup 2026 title probabilities](https://soccer-odds-2026.vercel.app/world-cup-2026-title-probabilities.html): Title and survival probabilities for all 48 teams from a 10,000 run simulation taken before the opening match.

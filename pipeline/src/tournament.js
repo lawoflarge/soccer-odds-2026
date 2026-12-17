@@ -1,5 +1,6 @@
 // pipeline/src/tournament.js
-// Tournament phase derived from the UTC kickoff date (FIFA WC 2026 calendar).
+// A late match in North America can start after midnight UTC. Noon UTC
+// separates each round's last evening from the next round's first match.
 const PHASE_BOUNDARIES = [
   { until: "2026-06-28", phase: "group" },
   { until: "2026-07-04", phase: "round_of_32" },
@@ -10,8 +11,8 @@ const PHASE_BOUNDARIES = [
 ];
 
 export function phaseForDate(isoKickoff) {
-  const day = isoKickoff.slice(0, 10);
-  for (const b of PHASE_BOUNDARIES) if (day < b.until) return b.phase;
+  const start = Date.parse(isoKickoff);
+  for (const b of PHASE_BOUNDARIES) if (start < Date.parse(b.until + "T12:00:00Z")) return b.phase;
   return "final";
 }
 

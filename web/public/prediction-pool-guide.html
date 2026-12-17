@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
+<meta name="referrer" content="strict-origin">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How to Fill In a World Cup Prediction Pool With Probabilities</title>
@@ -198,9 +199,8 @@ places. The tendency is where a probability is genuinely strong. The exact score
 everybody, and the numbers below show how close.</p>
 
 <h2>Why exact scores are a lottery, with figures</h2>
-<p>Across all 104 matches of the 2026 World Cup, the single likeliest scoreline averaged
-14.3%. It cleared fifteen percent in 19 matches and twenty
-percent in only 8.</p>
+<p>Across 104 games the model’s top scoreline had a mean probability of 13.3%. It exceeded 15% in eight games. Its highest probability was 17.1% in England against DR Congo.</p>
+<p><a href="/closest-world-cup-2026-matches.html">Compare all 104 pregame forecasts by team</a>. Each estimate uses the last archived sample before the kickoff time listed in that sample. The downloadable data includes both timestamps.</p>
 <p>The most extreme case makes the point better than any average. The most one-sided match of the whole
 tournament was Germany against Curaçao on
 Sun 14 June 2026, where the market gave the home side
@@ -211,24 +211,15 @@ almost certain who wins, you are nowhere near certain by how much.</p>
 tendency is right and the scoreline is a plausible one.</p>
 
 <h2>A small set of scorelines does most of the work</h2>
-<p>The likeliest scoreline was not scattered across the whole grid. Out of 104 matches it was:</p>
-<div class="tscroll"><table><caption>How often each scoreline was the single likeliest result, 2026 World Cup.</caption><thead><tr><th scope="col">Scoreline</th><th scope="col">Matches</th><th scope="col">Share of 104</th></tr></thead><tbody><tr><th scope="row">1:1</th><td class="pct">37</td><td class="pct">36%</td></tr><tr><th scope="row">2:0</th><td class="pct">24</td><td class="pct">23%</td></tr><tr><th scope="row">1:0</th><td class="pct">13</td><td class="pct">12%</td></tr><tr><th scope="row">0:2</th><td class="pct">11</td><td class="pct">11%</td></tr><tr><th scope="row">0:1</th><td class="pct">10</td><td class="pct">10%</td></tr><tr><th scope="row">3:0</th><td class="pct">5</td><td class="pct">5%</td></tr></tbody></table></div>
-<p>1:1 and 2:0 between them led 61 of the 104 matches. If your pool gives partial
-credit for the right goal difference, those two results are doing an enormous amount of the work, and
-entering an exotic 3:2 is costing you far more often than it pays.</p>
+<p>The table counts how often a scoreline topped the model’s forecast before a match. It does not count actual results.</p>
+<div class="tscroll"><table><caption>How often each scoreline was the single likeliest result, 2026 World Cup.</caption><thead><tr><th scope="col">Scoreline</th><th scope="col">Matches</th><th scope="col">Share of 104</th></tr></thead><tbody><tr><th scope="row">1:1</th><td class="pct">39</td><td class="pct">37.5%</td></tr><tr><th scope="row">2:0</th><td class="pct">22</td><td class="pct">21.2%</td></tr><tr><th scope="row">1:0</th><td class="pct">15</td><td class="pct">14.4%</td></tr><tr><th scope="row">0:2</th><td class="pct">11</td><td class="pct">10.6%</td></tr><tr><th scope="row">0:1</th><td class="pct">9</td><td class="pct">8.7%</td></tr><tr><th scope="row">3:0</th><td class="pct">5</td><td class="pct">4.8%</td></tr><tr><th scope="row">0:0</th><td class="pct">2</td><td class="pct">1.9%</td></tr><tr><th scope="row">0:3</th><td class="pct">1</td><td class="pct">1%</td></tr></tbody></table></div>
+<p>A 1–1 draw ranked first 39 times. A 2–0 win led another 22 times. Even when a draw is the likeliest single score, several different winning scores can add up to a larger combined probability.</p>
 
-<h2>The draw is the pick nobody makes</h2>
-<p>The market gave the draw 22.2% on average, and in
-28 of the 104 matches it was worth at least
-twenty-seven percent. In most pools, almost nobody enters draws. That gap between how likely a draw is and
-how often it is picked is the clearest structural edge available in a pool.</p>
-<div class="tscroll"><table><caption>The six matches where the market rated a draw highest.</caption><thead><tr><th scope="col">Match</th><th scope="col">Home</th><th scope="col">Draw</th><th scope="col">Away</th><th scope="col">Likeliest score</th></tr></thead><tbody><tr><th scope="row">Portugal v Spain<span class="ko">6 Jul, 19:00 UTC</span><span class="pbar" aria-hidden="true"><i style="width:23.5%"></i><i style="width:34.1%"></i><i style="width:42.4%"></i></span></th><td class="pct">23.5%</td><td class="pct">34.1%</td><td class="pct lead">42.4%</td><td>0:0 <span style="color:var(--fg-2)">17.4%</span></td></tr><tr><th scope="row">Algeria v Austria<span class="ko">28 Jun, 02:00 UTC</span><span class="pbar" aria-hidden="true"><i style="width:26.8%"></i><i style="width:33.6%"></i><i style="width:39.6%"></i></span></th><td class="pct">26.8%</td><td class="pct">33.6%</td><td class="pct lead">39.6%</td><td>0:0 <span style="color:var(--fg-2)">16.1%</span></td></tr><tr><th scope="row">Belgium v Egypt<span class="ko">15 Jun, 19:00 UTC</span><span class="pbar" aria-hidden="true"><i style="width:16.8%"></i><i style="width:33.2%"></i><i style="width:50%"></i></span></th><td class="pct">16.8%</td><td class="pct">33.2%</td><td class="pct lead">50%</td><td>0:1 <span style="color:var(--fg-2)">19.8%</span></td></tr><tr><th scope="row">Paraguay v Australia<span class="ko">26 Jun, 02:00 UTC</span><span class="pbar" aria-hidden="true"><i style="width:33%"></i><i style="width:33.2%"></i><i style="width:33.8%"></i></span></th><td class="pct">33%</td><td class="pct">33.2%</td><td class="pct lead">33.8%</td><td>0:0 <span style="color:var(--fg-2)">14.8%</span></td></tr><tr><th scope="row">Ivory Coast v Ecuador<span class="ko">14 Jun, 23:00 UTC</span><span class="pbar" aria-hidden="true"><i style="width:29.6%"></i><i style="width:32.8%"></i><i style="width:37.6%"></i></span></th><td class="pct">29.6%</td><td class="pct">32.8%</td><td class="pct lead">37.6%</td><td>1:1 <span style="color:var(--fg-2)">14.5%</span></td></tr><tr><th scope="row">Egypt v Iran<span class="ko">27 Jun, 03:00 UTC</span><span class="pbar" aria-hidden="true"><i style="width:36.9%"></i><i style="width:32.7%"></i><i style="width:30.4%"></i></span></th><td class="pct lead">36.9%</td><td class="pct">32.7%</td><td class="pct">30.4%</td><td>1:1 <span style="color:var(--fg-2)">14.6%</span></td></tr></tbody></table></div>
+<h2>How often did a draw look likely?</h2>
+<p>The average draw probability was 22.9%. It reached at least 27% in 29 of 104 games. The highest estimate was 33.6% for Algeria against Austria.</p>
+<div class="tscroll"><table><caption>The six matches where the market rated a draw highest.</caption><thead><tr><th scope="col">Match</th><th scope="col">Home</th><th scope="col">Draw</th><th scope="col">Away</th><th scope="col">Likeliest score</th></tr></thead><tbody><tr><th scope="row">Algeria v Austria<span class="ko">28 Jun, 02:00 UTC</span><span class="pbar" aria-hidden="true"><i style="width:26.8%"></i><i style="width:33.6%"></i><i style="width:39.6%"></i></span></th><td class="pct">26.8%</td><td class="pct">33.6%</td><td class="pct lead">39.6%</td><td>0:0 <span style="color:var(--fg-2)">16.1%</span></td></tr><tr><th scope="row">Paraguay v Australia<span class="ko">26 Jun, 02:00 UTC</span><span class="pbar" aria-hidden="true"><i style="width:33%"></i><i style="width:33.2%"></i><i style="width:33.8%"></i></span></th><td class="pct">33%</td><td class="pct">33.2%</td><td class="pct lead">33.8%</td><td>0:0 <span style="color:var(--fg-2)">14.8%</span></td></tr><tr><th scope="row">Ivory Coast v Ecuador<span class="ko">14 Jun, 23:00 UTC</span><span class="pbar" aria-hidden="true"><i style="width:29.6%"></i><i style="width:32.8%"></i><i style="width:37.6%"></i></span></th><td class="pct">29.6%</td><td class="pct">32.8%</td><td class="pct lead">37.6%</td><td>1:1 <span style="color:var(--fg-2)">14.5%</span></td></tr><tr><th scope="row">Egypt v Iran<span class="ko">27 Jun, 03:00 UTC</span><span class="pbar" aria-hidden="true"><i style="width:36.9%"></i><i style="width:32.7%"></i><i style="width:30.4%"></i></span></th><td class="pct lead">36.9%</td><td class="pct">32.7%</td><td class="pct">30.4%</td><td>1:1 <span style="color:var(--fg-2)">14.6%</span></td></tr><tr><th scope="row">Mexico v Ecuador<span class="ko">1 Jul, 01:00 UTC</span><span class="pbar" aria-hidden="true"><i style="width:43.2%"></i><i style="width:32.2%"></i><i style="width:24.6%"></i></span></th><td class="pct lead">43.2%</td><td class="pct">32.2%</td><td class="pct">24.6%</td><td>1:0 <span style="color:var(--fg-2)">14.8%</span></td></tr><tr><th scope="row">Australia v Egypt<span class="ko">3 Jul, 18:00 UTC</span><span class="pbar" aria-hidden="true"><i style="width:26.3%"></i><i style="width:31.4%"></i><i style="width:42.3%"></i></span></th><td class="pct">26.3%</td><td class="pct">31.4%</td><td class="pct lead">42.3%</td><td>1:1 <span style="color:var(--fg-2)">14.2%</span></td></tr></tbody></table></div>
 <p class="legend"><b>Reading the bar:</b> <span><i class="key h"></i>home win</span><span><i class="key d"></i>draw</span><span><i class="key a"></i>away win</span><span>Percentages are the fair market consensus after the bookmaker margin is removed.</span></p>
-<p>One honest caveat, because this is the point where guides usually oversell. Backing draws does not
-raise your expected number of correct picks: by definition the most likely single outcome is the most
-likely single outcome. What it does is put you on results the rest of the field does not hold. That is a
-variance play, and it is the right one only when finishing second is worth the same to you as finishing
-tenth.</p>
+<p>These forecasts cannot tell us what other players in your pool selected. Check whether your scoring rules reward the exact score, the result after 90 minutes, or the team that advances.</p>
 
 <h2>When to follow the favourites and when not to</h2>
 <ul>
@@ -286,21 +277,6 @@ published bookmaker odds and describe likelihood, not certainty. Nothing on this
 place a bet, and no bets are taken here or in the app. Kick-off times are UTC.</p>
 </div>
 </footer>
-<!-- Funnel-Messung: Seitenaufruf -> App-Store-Klick.
-     Vercel Web Analytics ist cookielos; das Ereignis nennt nur den Platz des Knopfes. -->
-<script defer src="/_vercel/insights/script.js"></script>
-<script>
-(function(){
-  window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};
-  document.addEventListener('click',function(e){
-    var a=e.target.closest('a[href*="apps.apple.com"]');
-    if(!a)return;
-    va('event',{name:'appstore_click',data:{
-      placement:a.getAttribute('data-aso-cta')||'unmarked',
-      page:location.pathname
-    }});
-  },{capture:true,passive:true});
-})();
-</script>
+<script defer src="/analytics.js"></script>
 </body>
 </html>
