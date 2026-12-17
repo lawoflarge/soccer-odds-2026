@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="referrer" content="strict-origin">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Closest World Cup 2026 matchups by pregame probability</title>
+  <meta name="description" content="Paraguay and Australia were 0.8 percentage points apart. Explore all 104 World Cup games by team, compare draw probabilities and download the timestamped data.">
+  <link rel="canonical" href="https://soccer-odds-2026.vercel.app/closest-world-cup-2026-matches.html">
+  <link rel="icon" href="/favicon.png">
+  <meta property="og:title" content="How close were the 2026 World Cup matchups?">
+  <meta property="og:image" content="https://soccer-odds-2026.vercel.app/og-image.png">
+  <meta property="og:url" content="https://soccer-odds-2026.vercel.app/closest-world-cup-2026-matches.html">
+  <meta property="og:description" content="Filter 104 pregame forecasts by team. Four matchups had a gap below five percentage points.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="apple-itunes-app" content="app-id=6775278722">
+  <link rel="alternate" type="text/csv" href="/world-cup-2026-pregame.csv" title="All 104 pregame estimates">
+  <script defer src="/analytics.js"></script>
+  <style>
+    * { box-sizing:border-box }
+    body { margin:0; background:#f8f8f0; color:#12271c; font:1.05rem/1.55 system-ui,sans-serif; font-variant-numeric:tabular-nums }
+    header, footer, .intro { background:#082521; color:#fff }
+    a { color:#215d42; text-underline-offset:.2em }
+    header a,footer a,.intro a { color:#e3fa87 }
+    nav,.wrap { width:min(100% - 40px,58rem); margin:auto }
+    nav,.controls { display:flex; align-items:center; flex-wrap:wrap; gap:.6rem 1.4rem; padding-block:1rem }
+    nav a:first-child { margin-right:auto; text-decoration:none; font-weight:750; color:white }
+    .intro { padding-block:2rem 3rem; background:radial-gradient(ellipse at 84% 102%,#17583b,transparent 62%),#082521 }
+    h1 { font-size:clamp(2.25rem,6.7vw,4.4rem); max-width:19ch; line-height:1.02; margin:0 0 1.2rem; letter-spacing:-.054em; text-wrap:balance }
+    h2 { line-height:1.15; letter-spacing:-.035em; font-size:clamp(1.65rem,4vw,2.2rem); margin:0 }
+    p { max-width:67ch }
+    .summary { font-weight:600; color:#dcf791; font-size:1.16rem; margin:1rem 0 0 }
+    .compare { margin:1.8rem 0 .7rem; display:grid; grid-template-columns:33fr 33.2fr 33.8fr; gap:2px; font-size:clamp(.82rem,2vw,1rem) }
+    .compare div { display:flex; gap:.3rem; flex-wrap:wrap; align-items:center; justify-content:space-between; background:#daff82; color:#142f22; padding:clamp(.45rem,2vw,1rem) }
+    .compare div:nth-child(2) { background:#c6d4cc }
+    .compare div:last-child { background:#ffc37a }
+    .compare b { font-size:clamp(1.22rem,3vw,2.1rem); line-height:1.2 }
+    .controls { padding-top:1.8rem }
+    .controls a { margin-left:auto; font-size:.94rem }
+    select { appearance:auto; font:inherit; padding:.6rem; max-width:100%; min-height:46px; color:inherit; background:white; border:1px solid #93a99a; border-radius:.45rem }
+    .controls label { font-weight:700 }
+    .controls [hidden] { display:none }
+    #count { margin:.8rem 0 .3rem; font-weight:700 }
+    table { width:100%; font-size:1rem; border-collapse:collapse; margin-bottom:2.5rem; text-align:right }
+    caption { padding:0 0 1rem; color:#496051; text-align:left; font-size:.92rem }
+    th,td { border-bottom:1px solid #ced9ce; padding:.65rem .72rem }
+    th:first-child { text-align:left; overflow-wrap:anywhere }
+    thead { position:sticky; top:0; color:#f4fee6; background:#143b2e }
+    tbody tr:nth-child(odd) { background:#fff }
+    td:last-child { color:#125b3f; font-weight:750 }
+    small { display:block; font-weight:500; color:#496051 }
+    .method { padding-block:2rem; border-bottom:1px solid #c9d5c7 }
+    .download { display:flex; flex-wrap:wrap; align-items:center; gap:1em 2em; padding-bottom:2.6rem }
+    .download p { flex:1 1 23rem }
+    .download img { display:block }
+    footer { font-size:.91rem; padding-block:1.4rem }
+    @media(max-width:600px) {
+      nav,.wrap { width:calc(100% - 28px) }
+      nav { font-size:.92rem; gap:.3rem .9rem }
+      .controls { display:grid; gap:.45rem }
+      .controls a { margin:0; padding-block:.45rem }
+      table { font-size:clamp(.75rem,3vw,.91rem) }
+      th,td { padding:.65rem .27rem }
+      th:first-child { width:42% }
+      .compare { grid-template-columns:repeat(3,minmax(0,1fr)) }
+      .compare div { flex-direction:column; align-items:flex-start }
+    }
+  </style>
+</head>
+<body>
+<header><nav><a href="/">Soccer Odds 2026</a><a href="/world-cup-2026-groups.html">Groups</a><a href="/world-cup-2026-bracket.html">Bracket</a></nav></header>
+<main>
+  <section class="intro"><div class="wrap">
+    <h1>Which World Cup games looked closest in 2026?</h1>
+    <p class="summary">Paraguay and Australia were just 0.8 percentage points apart.</p>
+    <p>Our last pregame snapshot gave Australia a 33.8% chance to win in regulation and Paraguay 33.0%. A draw was almost as likely as either team winning.</p>
+    <div class="compare">
+      <div>Paraguay <b>33.0%</b></div>
+      <div>Draw <b>33.2%</b></div>
+      <div>Australia <b>33.8%</b></div>
+    </div>
+    <p>Only three other games had a gap below five points. England and Argentina were 1.0 point apart, South Korea and the Czech Republic 2.1, and the USA and Belgium 2.4.</p>
+    <a href="#method">How we checked all 104 games</a>
+  </div></section>
+  <div class="wrap">
+    <div class="controls">
+      <label for="team" hidden>Find your team</label>
+      <select id="team" hidden>
+        <option value="">All 48 teams</option>
+        <option>Algeria</option>
+        <option>Argentina</option>
+        <option>Australia</option>
+        <option>Austria</option>
+        <option>Belgium</option>
+        <option>Bosnia &amp; Herzegovina</option>
+        <option>Brazil</option>
+        <option>Canada</option>
+        <option>Cape Verde</option>
+        <option>Colombia</option>
+        <option>Croatia</option>
+        <option>Curaçao</option>
+        <option>Czech Republic</option>
+        <option>DR Congo</option>
+        <option>Ecuador</option>
+        <option>Egypt</option>
+        <option>England</option>
+        <option>France</option>
+        <option>Germany</option>
+        <option>Ghana</option>
+        <option>Haiti</option>
+        <option>Iran</option>
+        <option>Iraq</option>
+        <option>Ivory Coast</option>
+        <option>Japan</option>
+        <option>Jordan</option>
+        <option>Mexico</option>
+        <option>Morocco</option>
+        <option>Netherlands</option>
+        <option>New Zealand</option>
+        <option>Norway</option>
+        <option>Panama</option>
+        <option>Paraguay</option>
+        <option>Portugal</option>
+        <option>Qatar</option>
+        <option>Saudi Arabia</option>
+        <option>Scotland</option>
+        <option>Senegal</option>
+        <option>South Africa</option>
+        <option>South Korea</option>
+        <option>Spain</option>
+        <option>Sweden</option>
+        <option>Switzerland</option>
+        <option>Tunisia</option>
+        <option>Turkey</option>
+        <option>Uruguay</option>
+        <option>USA</option>
+        <option>Uzbekistan</option>
+      </select>
+      <a href="/world-cup-2026-pregame.csv" download>Download all 104 games (CSV)</a>
+    </div>
+    <p id="count" role="status">104 games, closest first</p>
+    <table>
+      <caption>Each row lists team A first and team B second. The gap is the difference between their chances of winning, in percentage points. Game dates are UTC.</caption>
+      <thead><tr><th scope="col">Match</th><th scope="col">A</th><th scope="col">Draw</th><th scope="col">B</th><th scope="col">Gap</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><span>Paraguay</span> v <span>Australia</span><small>2026-06-26</small></th><td>33.0%</td><td>33.2%</td><td>33.8%</td><td>0.8</td></tr>
+        <tr><th scope="row"><span>England</span> v <span>Argentina</span><small>2026-07-15</small></th><td>35.2%</td><td>30.6%</td><td>34.2%</td><td>1.0</td></tr>
+        <tr><th scope="row"><span>South Korea</span> v <span>Czech Republic</span><small>2026-06-12</small></th><td>36.0%</td><td>30.1%</td><td>33.9%</td><td>2.1</td></tr>
+        <tr><th scope="row"><span>USA</span> v <span>Belgium</span><small>2026-07-07</small></th><td>38.1%</td><td>26.2%</td><td>35.7%</td><td>2.4</td></tr>
+        <tr><th scope="row"><span>Egypt</span> v <span>Iran</span><small>2026-06-27</small></th><td>36.9%</td><td>32.7%</td><td>30.4%</td><td>6.5</td></tr>
+        <tr><th scope="row"><span>Cape Verde</span> v <span>Saudi Arabia</span><small>2026-06-27</small></th><td>39.2%</td><td>28.6%</td><td>32.3%</td><td>6.9</td></tr>
+        <tr><th scope="row"><span>Mexico</span> v <span>England</span><small>2026-07-06</small></th><td>30.9%</td><td>30.5%</td><td>38.5%</td><td>7.6</td></tr>
+        <tr><th scope="row"><span>Ivory Coast</span> v <span>Ecuador</span><small>2026-06-14</small></th><td>29.6%</td><td>32.8%</td><td>37.6%</td><td>8.0</td></tr>
+        <tr><th scope="row"><span>Switzerland</span> v <span>Canada</span><small>2026-06-24</small></th><td>39.5%</td><td>29.1%</td><td>31.5%</td><td>8.0</td></tr>
+        <tr><th scope="row"><span>France</span> v <span>Spain</span><small>2026-07-14</small></th><td>40.0%</td><td>28.0%</td><td>32.0%</td><td>8.0</td></tr>
+        <tr><th scope="row"><span>Norway</span> v <span>Senegal</span><small>2026-06-23</small></th><td>41.3%</td><td>27.8%</td><td>30.9%</td><td>10.4</td></tr>
+        <tr><th scope="row"><span>Netherlands</span> v <span>Morocco</span><small>2026-06-30</small></th><td>40.6%</td><td>29.4%</td><td>30.0%</td><td>10.6</td></tr>
+        <tr><th scope="row"><span>Ghana</span> v <span>Panama</span><small>2026-06-17</small></th><td>40.8%</td><td>30.2%</td><td>29.0%</td><td>11.8</td></tr>
+        <tr><th scope="row"><span>Algeria</span> v <span>Austria</span><small>2026-06-28</small></th><td>26.8%</td><td>33.6%</td><td>39.6%</td><td>12.8</td></tr>
+        <tr><th scope="row"><span>Spain</span> v <span>Argentina</span><small>2026-07-19</small></th><td>42.2%</td><td>29.7%</td><td>28.2%</td><td>14.0</td></tr>
+        <tr><th scope="row"><span>Australia</span> v <span>Egypt</span><small>2026-07-03</small></th><td>26.3%</td><td>31.4%</td><td>42.3%</td><td>16.0</td></tr>
+        <tr><th scope="row"><span>Switzerland</span> v <span>Colombia</span><small>2026-07-07</small></th><td>26.6%</td><td>29.9%</td><td>43.5%</td><td>16.9</td></tr>
+        <tr><th scope="row"><span>Colombia</span> v <span>Portugal</span><small>2026-06-27</small></th><td>28.3%</td><td>26.2%</td><td>45.5%</td><td>17.2</td></tr>
+        <tr><th scope="row"><span>Mexico</span> v <span>Ecuador</span><small>2026-07-01</small></th><td>43.2%</td><td>32.2%</td><td>24.6%</td><td>18.6</td></tr>
+        <tr><th scope="row"><span>Ivory Coast</span> v <span>Norway</span><small>2026-06-30</small></th><td>26.8%</td><td>27.0%</td><td>46.1%</td><td>19.3</td></tr>
+        <tr><th scope="row"><span>Turkey</span> v <span>USA</span><small>2026-06-26</small></th><td>26.7%</td><td>25.8%</td><td>47.4%</td><td>20.7</td></tr>
+        <tr><th scope="row"><span>Netherlands</span> v <span>Japan</span><small>2026-06-14</small></th><td>46.5%</td><td>27.9%</td><td>25.6%</td><td>20.9</td></tr>
+        <tr><th scope="row"><span>Mexico</span> v <span>South Korea</span><small>2026-06-19</small></th><td>46.1%</td><td>28.8%</td><td>25.1%</td><td>21.0</td></tr>
+        <tr><th scope="row"><span>Turkey</span> v <span>Paraguay</span><small>2026-06-20</small></th><td>46.5%</td><td>28.0%</td><td>25.5%</td><td>21.0</td></tr>
+        <tr><th scope="row"><span>Czech Republic</span> v <span>Mexico</span><small>2026-06-25</small></th><td>25.6%</td><td>27.6%</td><td>46.8%</td><td>21.2</td></tr>
+        <tr><th scope="row"><span>USA</span> v <span>Paraguay</span><small>2026-06-13</small></th><td>45.8%</td><td>30.0%</td><td>24.2%</td><td>21.6</td></tr>
+        <tr><th scope="row"><span>Belgium</span> v <span>Senegal</span><small>2026-07-01</small></th><td>48.7%</td><td>25.8%</td><td>25.4%</td><td>23.3</td></tr>
+        <tr><th scope="row"><span>Ecuador</span> v <span>Germany</span><small>2026-06-25</small></th><td>24.7%</td><td>25.7%</td><td>49.6%</td><td>24.9</td></tr>
+        <tr><th scope="row"><span>Norway</span> v <span>England</span><small>2026-07-11</small></th><td>24.8%</td><td>25.2%</td><td>50.1%</td><td>25.3</td></tr>
+        <tr><th scope="row"><span>Switzerland</span> v <span>Algeria</span><small>2026-07-03</small></th><td>48.7%</td><td>28.1%</td><td>23.2%</td><td>25.5</td></tr>
+        <tr><th scope="row"><span>Japan</span> v <span>Sweden</span><small>2026-06-25</small></th><td>50.6%</td><td>25.5%</td><td>23.9%</td><td>26.7</td></tr>
+        <tr><th scope="row"><span>Sweden</span> v <span>Tunisia</span><small>2026-06-15</small></th><td>49.4%</td><td>28.1%</td><td>22.6%</td><td>26.8</td></tr>
+        <tr><th scope="row"><span>France</span> v <span>England</span><small>2026-07-18</small></th><td>52.3%</td><td>23.0%</td><td>24.8%</td><td>27.5</td></tr>
+        <tr><th scope="row"><span>Portugal</span> v <span>Spain</span><small>2026-07-06</small></th><td>23.1%</td><td>25.6%</td><td>51.2%</td><td>28.1</td></tr>
+        <tr><th scope="row"><span>Czech Republic</span> v <span>South Africa</span><small>2026-06-18</small></th><td>52.1%</td><td>27.4%</td><td>20.4%</td><td>31.7</td></tr>
+        <tr><th scope="row"><span>Brazil</span> v <span>Norway</span><small>2026-07-05</small></th><td>53.6%</td><td>24.6%</td><td>21.8%</td><td>31.8</td></tr>
+        <tr><th scope="row"><span>Canada</span> v <span>Bosnia &amp; Herzegovina</span><small>2026-06-12</small></th><td>52.3%</td><td>27.9%</td><td>19.8%</td><td>32.5</td></tr>
+        <tr><th scope="row"><span>Croatia</span> v <span>Ghana</span><small>2026-06-27</small></th><td>52.9%</td><td>28.3%</td><td>18.7%</td><td>34.2</td></tr>
+        <tr><th scope="row"><span>Norway</span> v <span>France</span><small>2026-06-26</small></th><td>20.4%</td><td>24.0%</td><td>55.6%</td><td>35.2</td></tr>
+        <tr><th scope="row"><span>Iran</span> v <span>New Zealand</span><small>2026-06-16</small></th><td>53.8%</td><td>28.0%</td><td>18.3%</td><td>35.5</td></tr>
+        <tr><th scope="row"><span>Netherlands</span> v <span>Sweden</span><small>2026-06-20</small></th><td>56.1%</td><td>23.6%</td><td>20.4%</td><td>35.7</td></tr>
+        <tr><th scope="row"><span>Brazil</span> v <span>Japan</span><small>2026-06-29</small></th><td>54.6%</td><td>26.8%</td><td>18.6%</td><td>36.0</td></tr>
+        <tr><th scope="row"><span>England</span> v <span>Croatia</span><small>2026-06-17</small></th><td>56.0%</td><td>25.9%</td><td>18.0%</td><td>38.0</td></tr>
+        <tr><th scope="row"><span>Australia</span> v <span>Turkey</span><small>2026-06-14</small></th><td>18.0%</td><td>25.8%</td><td>56.2%</td><td>38.2</td></tr>
+        <tr><th scope="row"><span>Portugal</span> v <span>Croatia</span><small>2026-07-02</small></th><td>57.3%</td><td>24.0%</td><td>18.8%</td><td>38.5</td></tr>
+        <tr><th scope="row"><span>DR Congo</span> v <span>Uzbekistan</span><small>2026-06-27</small></th><td>56.3%</td><td>26.5%</td><td>17.2%</td><td>39.1</td></tr>
+        <tr><th scope="row"><span>Canada</span> v <span>Morocco</span><small>2026-07-04</small></th><td>17.0%</td><td>26.5%</td><td>56.5%</td><td>39.5</td></tr>
+        <tr><th scope="row"><span>Argentina</span> v <span>Switzerland</span><small>2026-07-12</small></th><td>56.3%</td><td>26.9%</td><td>16.8%</td><td>39.5</td></tr>
+        <tr><th scope="row"><span>Brazil</span> v <span>Morocco</span><small>2026-06-13</small></th><td>57.6%</td><td>25.9%</td><td>16.5%</td><td>41.1</td></tr>
+        <tr><th scope="row"><span>Scotland</span> v <span>Morocco</span><small>2026-06-19</small></th><td>16.1%</td><td>26.2%</td><td>57.7%</td><td>41.6</td></tr>
+        <tr><th scope="row"><span>South Africa</span> v <span>Canada</span><small>2026-06-28</small></th><td>16.0%</td><td>26.0%</td><td>58.1%</td><td>42.1</td></tr>
+        <tr><th scope="row"><span>Spain</span> v <span>Belgium</span><small>2026-07-10</small></th><td>59.5%</td><td>23.6%</td><td>17.0%</td><td>42.5</td></tr>
+        <tr><th scope="row"><span>USA</span> v <span>Australia</span><small>2026-06-19</small></th><td>59.4%</td><td>24.1%</td><td>16.4%</td><td>43.0</td></tr>
+        <tr><th scope="row"><span>South Africa</span> v <span>South Korea</span><small>2026-06-25</small></th><td>16.0%</td><td>24.9%</td><td>59.2%</td><td>43.2</td></tr>
+        <tr><th scope="row"><span>New Zealand</span> v <span>Egypt</span><small>2026-06-22</small></th><td>15.7%</td><td>24.9%</td><td>59.4%</td><td>43.7</td></tr>
+        <tr><th scope="row"><span>Belgium</span> v <span>Egypt</span><small>2026-06-15</small></th><td>60.0%</td><td>24.4%</td><td>15.7%</td><td>44.3</td></tr>
+        <tr><th scope="row"><span>France</span> v <span>Morocco</span><small>2026-07-09</small></th><td>60.5%</td><td>23.9%</td><td>15.6%</td><td>44.9</td></tr>
+        <tr><th scope="row"><span>Haiti</span> v <span>Scotland</span><small>2026-06-14</small></th><td>16.0%</td><td>22.1%</td><td>61.9%</td><td>45.9</td></tr>
+        <tr><th scope="row"><span>Switzerland</span> v <span>Bosnia &amp; Herzegovina</span><small>2026-06-18</small></th><td>61.5%</td><td>23.8%</td><td>14.7%</td><td>46.8</td></tr>
+        <tr><th scope="row"><span>Jordan</span> v <span>Algeria</span><small>2026-06-23</small></th><td>14.7%</td><td>23.6%</td><td>61.7%</td><td>47.0</td></tr>
+        <tr><th scope="row"><span>Colombia</span> v <span>DR Congo</span><small>2026-06-24</small></th><td>62.1%</td><td>24.5%</td><td>13.4%</td><td>48.7</td></tr>
+        <tr><th scope="row"><span>Uruguay</span> v <span>Spain</span><small>2026-06-27</small></th><td>13.8%</td><td>22.7%</td><td>63.5%</td><td>49.7</td></tr>
+        <tr><th scope="row"><span>Tunisia</span> v <span>Japan</span><small>2026-06-21</small></th><td>13.1%</td><td>23.6%</td><td>63.3%</td><td>50.2</td></tr>
+        <tr><th scope="row"><span>France</span> v <span>Senegal</span><small>2026-06-16</small></th><td>65.5%</td><td>21.5%</td><td>13.0%</td><td>52.5</td></tr>
+        <tr><th scope="row"><span>Germany</span> v <span>Ivory Coast</span><small>2026-06-20</small></th><td>66.8%</td><td>20.2%</td><td>13.1%</td><td>53.7</td></tr>
+        <tr><th scope="row"><span>Saudi Arabia</span> v <span>Uruguay</span><small>2026-06-15</small></th><td>11.5%</td><td>23.0%</td><td>65.5%</td><td>54.0</td></tr>
+        <tr><th scope="row"><span>Argentina</span> v <span>Austria</span><small>2026-06-22</small></th><td>66.0%</td><td>22.1%</td><td>11.9%</td><td>54.1</td></tr>
+        <tr><th scope="row"><span>Panama</span> v <span>Croatia</span><small>2026-06-23</small></th><td>12.4%</td><td>20.6%</td><td>66.9%</td><td>54.5</td></tr>
+        <tr><th scope="row"><span>Argentina</span> v <span>Algeria</span><small>2026-06-17</small></th><td>66.8%</td><td>21.9%</td><td>11.3%</td><td>55.5</td></tr>
+        <tr><th scope="row"><span>Colombia</span> v <span>Ghana</span><small>2026-07-04</small></th><td>66.9%</td><td>22.2%</td><td>10.8%</td><td>56.1</td></tr>
+        <tr><th scope="row"><span>Belgium</span> v <span>Iran</span><small>2026-06-21</small></th><td>67.8%</td><td>20.8%</td><td>11.4%</td><td>56.4</td></tr>
+        <tr><th scope="row"><span>Mexico</span> v <span>South Africa</span><small>2026-06-11</small></th><td>67.8%</td><td>22.3%</td><td>9.9%</td><td>57.9</td></tr>
+        <tr><th scope="row"><span>Uruguay</span> v <span>Cape Verde</span><small>2026-06-21</small></th><td>67.6%</td><td>22.7%</td><td>9.7%</td><td>57.9</td></tr>
+        <tr><th scope="row"><span>Austria</span> v <span>Jordan</span><small>2026-06-17</small></th><td>68.9%</td><td>20.8%</td><td>10.3%</td><td>58.6</td></tr>
+        <tr><th scope="row"><span>Uzbekistan</span> v <span>Colombia</span><small>2026-06-18</small></th><td>10.1%</td><td>20.9%</td><td>69.0%</td><td>58.9</td></tr>
+        <tr><th scope="row"><span>Bosnia &amp; Herzegovina</span> v <span>Qatar</span><small>2026-06-24</small></th><td>70.2%</td><td>18.8%</td><td>10.9%</td><td>59.3</td></tr>
+        <tr><th scope="row"><span>USA</span> v <span>Bosnia &amp; Herzegovina</span><small>2026-07-02</small></th><td>70.2%</td><td>19.3%</td><td>10.6%</td><td>59.6</td></tr>
+        <tr><th scope="row"><span>Scotland</span> v <span>Brazil</span><small>2026-06-24</small></th><td>9.7%</td><td>19.7%</td><td>70.5%</td><td>60.8</td></tr>
+        <tr><th scope="row"><span>Germany</span> v <span>Paraguay</span><small>2026-06-29</small></th><td>71.7%</td><td>18.7%</td><td>9.6%</td><td>62.1</td></tr>
+        <tr><th scope="row"><span>Spain</span> v <span>Austria</span><small>2026-07-02</small></th><td>72.0%</td><td>18.6%</td><td>9.3%</td><td>62.7</td></tr>
+        <tr><th scope="row"><span>Argentina</span> v <span>Egypt</span><small>2026-07-07</small></th><td>71.8%</td><td>19.9%</td><td>8.4%</td><td>63.4</td></tr>
+        <tr><th scope="row"><span>Canada</span> v <span>Qatar</span><small>2026-06-18</small></th><td>73.8%</td><td>17.9%</td><td>8.2%</td><td>65.6</td></tr>
+        <tr><th scope="row"><span>France</span> v <span>Sweden</span><small>2026-06-30</small></th><td>75.2%</td><td>15.9%</td><td>8.9%</td><td>66.3</td></tr>
+        <tr><th scope="row"><span>Portugal</span> v <span>DR Congo</span><small>2026-06-17</small></th><td>75.0%</td><td>17.7%</td><td>7.3%</td><td>67.7</td></tr>
+        <tr><th scope="row"><span>England</span> v <span>DR Congo</span><small>2026-07-01</small></th><td>74.6%</td><td>18.9%</td><td>6.5%</td><td>68.1</td></tr>
+        <tr><th scope="row"><span>Iraq</span> v <span>Norway</span><small>2026-06-16</small></th><td>7.0%</td><td>16.2%</td><td>76.9%</td><td>69.9</td></tr>
+        <tr><th scope="row"><span>Qatar</span> v <span>Switzerland</span><small>2026-06-13</small></th><td>6.6%</td><td>15.7%</td><td>77.7%</td><td>71.1</td></tr>
+        <tr><th scope="row"><span>Senegal</span> v <span>Iraq</span><small>2026-06-26</small></th><td>77.9%</td><td>15.3%</td><td>6.8%</td><td>71.1</td></tr>
+        <tr><th scope="row"><span>New Zealand</span> v <span>Belgium</span><small>2026-06-27</small></th><td>6.9%</td><td>12.5%</td><td>80.6%</td><td>73.7</td></tr>
+        <tr><th scope="row"><span>Paraguay</span> v <span>France</span><small>2026-07-04</small></th><td>5.6%</td><td>15.0%</td><td>79.5%</td><td>73.9</td></tr>
+        <tr><th scope="row"><span>Curaçao</span> v <span>Ivory Coast</span><small>2026-06-25</small></th><td>5.2%</td><td>13.6%</td><td>81.2%</td><td>76.0</td></tr>
+        <tr><th scope="row"><span>England</span> v <span>Ghana</span><small>2026-06-23</small></th><td>81.4%</td><td>13.6%</td><td>5.0%</td><td>76.4</td></tr>
+        <tr><th scope="row"><span>Panama</span> v <span>England</span><small>2026-06-27</small></th><td>5.4%</td><td>12.5%</td><td>82.1%</td><td>76.7</td></tr>
+        <tr><th scope="row"><span>Morocco</span> v <span>Haiti</span><small>2026-06-24</small></th><td>81.7%</td><td>13.5%</td><td>4.9%</td><td>76.8</td></tr>
+        <tr><th scope="row"><span>Jordan</span> v <span>Argentina</span><small>2026-06-28</small></th><td>4.7%</td><td>12.9%</td><td>82.4%</td><td>77.7</td></tr>
+        <tr><th scope="row"><span>Tunisia</span> v <span>Netherlands</span><small>2026-06-25</small></th><td>4.2%</td><td>12.1%</td><td>83.7%</td><td>79.5</td></tr>
+        <tr><th scope="row"><span>Portugal</span> v <span>Uzbekistan</span><small>2026-06-23</small></th><td>83.9%</td><td>11.9%</td><td>4.1%</td><td>79.8</td></tr>
+        <tr><th scope="row"><span>Argentina</span> v <span>Cape Verde</span><small>2026-07-03</small></th><td>83.9%</td><td>12.5%</td><td>3.6%</td><td>80.3</td></tr>
+        <tr><th scope="row"><span>Ecuador</span> v <span>Curaçao</span><small>2026-06-21</small></th><td>84.7%</td><td>11.8%</td><td>3.5%</td><td>81.2</td></tr>
+        <tr><th scope="row"><span>Brazil</span> v <span>Haiti</span><small>2026-06-20</small></th><td>86.5%</td><td>10.0%</td><td>3.5%</td><td>83.0</td></tr>
+        <tr><th scope="row"><span>Spain</span> v <span>Saudi Arabia</span><small>2026-06-21</small></th><td>87.7%</td><td>9.3%</td><td>3.0%</td><td>84.7</td></tr>
+        <tr><th scope="row"><span>France</span> v <span>Iraq</span><small>2026-06-22</small></th><td>89.3%</td><td>8.3%</td><td>2.4%</td><td>86.9</td></tr>
+        <tr><th scope="row"><span>Spain</span> v <span>Cape Verde</span><small>2026-06-15</small></th><td>89.7%</td><td>8.1%</td><td>2.3%</td><td>87.4</td></tr>
+        <tr><th scope="row"><span>Germany</span> v <span>Curaçao</span><small>2026-06-14</small></th><td>92.6%</td><td>5.8%</td><td>1.6%</td><td>91.0</td></tr>
+      </tbody>
+    </table>
+    <section class="method" id="method">
+      <h2>How we checked the forecasts</h2>
+      <p>We matched each fixture to the latest Soccer Odds 2026 feed update saved before its scheduled kickoff. We checked the timestamps in 189 archived feed versions that contained fixtures. For 24 games, the final record arrived after play was scheduled to start, so we used an earlier sample. The <a href="/world-cup-2026-pregame.csv" download>CSV</a> gives both timestamps in UTC, down to the second.</p>
+      <p>The gap is the absolute difference between the two win percentages after <a href="/odds-to-probability.html">removing the bookmaker margin</a>. For Paraguay and Australia, 33.8 minus 33.0 gives 0.8. A small gap means the teams looked evenly matched. It says little about the likely number of goals.</p>
+      <p>Each estimate covers 90 minutes plus stoppage time. Extra time and penalties are excluded. Samples range from just over a minute to about 58 hours before kickoff. Rounding to one decimal place can move a row total slightly above or below 100%. These are historical forecasts. For results, see <a href="https://www.fifa.com/en/articles/match-schedule-fixtures-results-teams-stadiums">FIFA’s official match schedule</a>.</p>
+      <a href="#team" id="back" hidden>Back to the team filter ↑</a>
+    </section>
+    <section class="download">
+      <p><strong>Soccer Odds 2026 for iPhone</strong><br>The tournament has ended. The complete archive is here on the web. The app shows match probabilities when fixtures are available.</p>
+      <a href="https://apps.apple.com/app/id6775278722?ct=pregame-104&amp;mt=8&amp;pt=128877661" data-aso-cta="pregame-104"><img width="165" height="55" src="/app-store-badge.svg" alt="Download Soccer Odds 2026 on the App Store"></a>
+    </section>
+  </div>
+</main>
+<footer><div class="wrap">Independent statistics for information and entertainment. No betting. Unaffiliated with FIFA. <a href="/privacy.html">Privacy</a> · <a href="/support.html">Support</a></div></footer>
+<script>
+  const team = document.getElementById('team')
+  const count = document.getElementById('count')
+  const rows = document.querySelectorAll('tbody tr')
+  function filterMatches() {
+    let visible = 0
+    for (const row of rows) {
+      const [first, second] = row.querySelectorAll('span')
+      row.hidden = !!team.value && team.value !== first.textContent && team.value !== second.textContent
+      if (!row.hidden) visible++
+    }
+    count.textContent = (team.value ? team.value + ' · ' : '') + visible + ' games, closest first'
+  }
+  team.hidden = team.labels[0].hidden = document.getElementById('back').hidden = false
+  team.addEventListener('change', filterMatches)
+  window.addEventListener('pageshow', filterMatches)
+  filterMatches()
+</script>
+</body>
+</html>

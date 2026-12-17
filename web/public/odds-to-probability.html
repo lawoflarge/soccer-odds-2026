@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
+<meta name="referrer" content="strict-origin">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How to Turn Betting Odds Into Probability and Remove the Margin</title>
@@ -251,10 +252,8 @@ recommendation.</li>
 </ul>
 
 <h2>What the numbers looked like across a whole tournament</h2>
-<p>Applied to all 104 matches of the 2026 World Cup, the fair consensus put the average draw probability
-at 22.2 percent, with a range from 5.8 percent in the most one-sided fixture to 34.1 percent in the
-tightest. That is a useful sanity check on any model you build: a football draw is rarely worth less than
-one chance in twenty, and almost never worth more than one in three.</p>
+<p>Across 104 World Cup games in 2026, the draw estimate averaged 22.9%. It ranged from 5.8% in Germany against Curaçao to 33.6% in Algeria against Austria.</p>
+<p><a href="/closest-world-cup-2026-matches.html">Compare all 104 pregame forecasts by team</a>. Each estimate uses the last archived sample before the kickoff time listed in that sample. The downloadable data includes both timestamps.</p>
 </div>
 
 <div class="prose"><h2>Next step</h2></div>
@@ -281,21 +280,6 @@ published bookmaker odds and describe likelihood, not certainty. Nothing on this
 place a bet, and no bets are taken here or in the app. Kick-off times are UTC.</p>
 </div>
 </footer>
-<!-- Funnel-Messung: Seitenaufruf -> App-Store-Klick.
-     Vercel Web Analytics ist cookielos; das Ereignis nennt nur den Platz des Knopfes. -->
-<script defer src="/_vercel/insights/script.js"></script>
-<script>
-(function(){
-  window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};
-  document.addEventListener('click',function(e){
-    var a=e.target.closest('a[href*="apps.apple.com"]');
-    if(!a)return;
-    va('event',{name:'appstore_click',data:{
-      placement:a.getAttribute('data-aso-cta')||'unmarked',
-      page:location.pathname
-    }});
-  },{capture:true,passive:true});
-})();
-</script>
+<script defer src="/analytics.js"></script>
 </body>
 </html>

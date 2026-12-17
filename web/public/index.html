@@ -1,10 +1,11 @@
 <!doctype html>
 <html lang="en">
 <head>
+<meta name="referrer" content="strict-origin">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>World Cup 2026 Match Probabilities for iPhone | Soccer Odds 2026</title>
-<meta name="description" content="Free iPhone app that turns the odds of several bookmakers into fair win, draw and win probabilities, the likeliest scoreline and goal markets. Plus the full archive of all 104 matches of the 2026 World Cup.">
+<title>World Cup 2026 match probabilities and archive | Soccer Odds</title>
+<meta name="description" content="Compare all 104 World Cup 2026 matches by pregame win probabilities. See how close each game looked, download the data, and explore Soccer Odds for iPhone.">
 <link rel="stylesheet" href="/aso-tokens.css">
 <style>
 :root{
@@ -148,7 +149,47 @@ footer .small{font-size:13px;margin-top:1rem;max-width:44rem}
 
 @media (max-width:520px){
   body{font-size:16px}
-  .shots{grid-template-columns:repeat(2,1fr);gap:1rem}
+}
+/* The pitch and phone share a fixed footprint before the screenshot loads. */
+.hero { padding:0; color:#f7f9e9; background:#082521; isolation:isolate; overflow:hidden }
+.hero .wrap { display:grid; grid-template-columns:1.25fr 1fr; gap:2rem; align-items:center; padding-block:3.6rem }
+.hero h1 { color:inherit; max-width:12ch; font-size:clamp(2.8rem,5.3vw,4.7rem); letter-spacing:-.06em; line-height:.99; font-weight:790; text-wrap:balance }
+.hero h1 em { color:#e3fa87; font:italic 1.04em Georgia,serif; letter-spacing:-.045em }
+.hero .eyebrow { color:#e3fa87; margin-bottom:1.2rem }
+.hero .lede { color:#d5e6d7; max-width:40ch; margin-top:1.25rem; line-height:1.48 }
+.hero .lede b { color:white }
+.hero .archive { display:inline-flex; align-items:center; gap:1.25rem; padding:.82rem 1.2rem; margin-top:1.35rem; text-decoration:none; color:#102819; background:#e3fa87; font-weight:700; border-radius:6px; font-size:1rem }
+.hero .archive:hover { background:white }
+.hero .cta-note { max-width:24ch; color:#c0d6c5; line-height:1.36 }
+.hero .cta { margin-top:1.2rem }
+.hero .cta img { display:block }
+.hero a:focus-visible,.full-shot:focus-visible { outline:3px solid #fbcd52; outline-offset:6px }
+.pitch { position:relative; display:grid; justify-items:center; margin:0; min-width:0; perspective:1000px }
+.pitch::before { content:""; z-index:-2; position:absolute; inset:-64% -52%; background:radial-gradient(ellipse,#318552 0%,transparent 67%) }
+.pitch svg { z-index:-1; position:absolute; inset:50% auto auto 50%; width:154%; transform:translate(-46%,-50%) rotate(-16deg); pointer-events:none }
+.pitch .full-shot { width:min(248px,80%); border-radius:17% / 8%; transform:rotateY(-9deg) rotateZ(7deg); box-shadow:0 0 0 5px #080f12,1px 0 0 7px #91978f,5px 2px 0 7px #424a45,13px 29px 42px #00120ec9 }
+.pitch img { display:block; width:100%; height:auto; border-radius:inherit }
+.pitch figcaption { font-size:.8rem; margin-top:2.2rem; color:#fff; text-align:center; padding:.2rem .65rem; background:#0a2721e3; border-radius:4px }
+.full-shot { display:block; cursor:zoom-in }
+.shots { grid-template-columns:repeat(3,minmax(0,1fr)); max-width:47rem; gap:clamp(16px,3vw,32px) }
+.shots img { height:auto; border-radius:14% / 6.45% }
+.band .wrap > h2:first-of-type { margin-top:0 }
+.band a,footer a { color:#daef86 }
+@media(max-width:760px){
+  .hero .wrap { grid-template-columns:minmax(0,1fr); padding-block:2.25rem 1.25rem; gap:2.4rem }
+  .hero h1 { font-size:clamp(2.7rem,10.4vw,4.1rem); max-width:14ch }
+  .hero .cta-note { flex:1 1 7rem; font-size:13px }
+  .hero .cta { margin-top:1rem; gap:.7rem }
+  .pitch .full-shot { width:min(56vw,224px) }
+  .pitch svg { width:min(162vw,800px) }
+  .pitch::before { inset:-27% -40% -30%; background:radial-gradient(ellipse,#388353 0%,transparent 66%) }
+}
+@media(max-width:560px){
+  .shots { grid-template-columns:none; grid-auto-flow:column; grid-auto-columns:min(68vw,236px); overflow:auto; scroll-snap-type:x proximity; padding:.6rem .6rem 1rem; margin-inline:-.6rem; scroll-padding:.6rem }
+  .shots figure { scroll-snap-align:start }
+  .site .wrap { gap:.15rem 1rem }
+  .site a { line-height:2.25 }
+  .site .mark { flex-basis:100%; font-size:1.12rem }
 }
 </style>
 
@@ -178,7 +219,7 @@ footer .small{font-size:13px;margin-top:1rem;max-width:44rem}
    "name": "Is Soccer Odds 2026 a betting or gambling app?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "No. The app accepts no bets, offers no real money gaming and links to no bookmaker. It displays probabilities derived from public odds, for entertainment and information. It is independent and is not affiliated with, endorsed by or connected to any football organisation or governing body."
+    "text": "No. The app accepts no bets, offers no real-money gaming and links to no bookmaker. It displays probabilities derived from public odds, for entertainment and information. It is independent and is not affiliated with, endorsed by or connected to any soccer organization or governing body."
    }
   },
   {
@@ -256,14 +297,10 @@ footer .small{font-size:13px;margin-top:1rem;max-width:44rem}
     "@type": "Organization",
     "name": "Levin David Schwab"
   },
-  "softwareVersion": "2.1.0",
-  "fileSize": "6MB",
   "screenshot": [
-    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/53/c8/f4/53c8f44f-6f3d-c46f-3418-ac3556b6ff50/01-fixtures.png/320x480bb.jpg",
-    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/b5/56/7a/b5567a6f-5b98-b776-abf3-1ac8b526a887/02-detail.png/320x480bb.jpg",
-    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/37/65/37/376537cd-56a8-6068-a14c-3f0261cc04bd/03-trophy.png/320x480bb.jpg",
-    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/b0/37/54/b0375431-33b9-2e0a-66ab-73719c802de3/04-edge.png/320x480bb.jpg",
-    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/41/ec/48/41ec4827-4a2e-da9d-07f3-100910174aac/05-myteam.png/320x480bb.jpg"
+    "https://soccer-odds-2026.vercel.app/shots/01.webp",
+    "https://soccer-odds-2026.vercel.app/shots/02.webp",
+    "https://soccer-odds-2026.vercel.app/shots/03.webp"
   ]
 }
 </script>
@@ -273,27 +310,51 @@ footer .small{font-size:13px;margin-top:1rem;max-width:44rem}
 <header class="site"><div class="wrap"><a class="mark" href="/">Soccer Odds <span>2026</span></a><a href="/" aria-current="page">Home</a><a href="/world-cup-2026-groups.html">Groups</a><a href="/world-cup-2026-bracket.html">Bracket</a><a href="/world-cup-2026-title-probabilities.html">Title odds</a><a href="/odds-to-probability.html">Odds to probability</a><a href="/poisson-football-model.html">Poisson model</a><a href="/goal-markets-explained.html">Goal markets</a><a href="/prediction-pool-guide.html">Prediction pools</a></div></header>
 <main>
 <section class="hero"><div class="wrap">
-<p class="eyebrow">Free iPhone app &middot; iOS 17 or later</p>
-<h1>World Cup 2026 match probabilities for iPhone</h1>
-<p class="lede">Soccer Odds 2026 reads the odds several bookmakers publish, strips out the bookmaker
-margin, and turns what is left into fair win, draw and win probabilities, the likeliest scoreline and
-goal markets for every match of the tournament.</p>
-<div class="cta"><a class="aso-badge" href="https://apps.apple.com/app/id6775278722?ct=hero&amp;mt=8&amp;pt=128877661" data-aso-cta="hero" aria-label="Download Soccer Odds 2026 on the App Store"><img src="/app-store-badge.svg" alt="Download on the App Store" width="165" height="55"></a><p class="cta-note">Free download. No account, no sign-up.</p></div>
-<p class="disclaim"><b>Independent app.</b> Soccer Odds 2026 is not affiliated with, endorsed by or connected to any football organisation or governing body. Everything here is statistics and simulation, published for entertainment and information only. The app takes no bets, offers no real money gaming and links to no bookmaker.</p>
+  <div>
+    <p class="eyebrow">World Cup 2026 · Match archive</p>
+    <h1>How close <em>was it?</em></h1>
+    <p class="lede">Just <b>0.8 percentage points</b> separated Paraguay and Australia before kickoff. See how all 104 games looked before the first whistle.</p>
+    <a class="archive" href="/closest-world-cup-2026-matches.html">Find your team <span aria-hidden="true">↗</span></a>
+    <div class="cta"><a class="aso-badge" href="https://apps.apple.com/app/id6775278722?ct=hero&amp;mt=8&amp;pt=128877661" data-aso-cta="hero" aria-label="Download Soccer Odds 2026 on the App Store"><img src="/app-store-badge.svg" alt="Download on the App Store" width="165" height="55"></a>
+      <p class="cta-note">Free for iPhone. Tournament complete. New fixtures are currently unavailable.</p>
+    </div>
+  </div>
+  <figure class="pitch">
+    <svg viewBox="0 0 770 552" fill="none" aria-hidden="true" focusable="false">
+  <defs><pattern id="mow" width="128" height="8" patternUnits="userSpaceOnUse"><rect width="64" height="8" fill="#d7ef90" opacity=".065"/></pattern></defs>
+  <rect width="770" height="552" fill="url(#mow)"/>
+  <g stroke="#dcf9b9" stroke-width="2" opacity=".49">
+    <path d="M28 42H742V510H28Z M385 42V510 M28 134H144V418H28 M28 214H66V338H28 M742 134H626V418H742 M742 214H704V338H742"/>
+    <circle cx="385" cy="276" r="64"/>
+    <path d="M144 225Q197 276 144 327 M626 225Q573 276 626 327 M28 248H13V304H28 M742 248H757V304H742"/>
+    <g fill="#dcf9b9"><circle cx="385" cy="276" r="3"/><circle cx="105" cy="276" r="3"/><circle cx="665" cy="276" r="3"/></g>
+  </g>
+  <g stroke="#f7ffce" stroke-width="2" stroke-linecap="round" fill="#09291b">
+    <path fill="none" stroke-dasharray="5 9" d="M140 412Q243 347 174 192T304 84 M530 85Q490 190 594 257T562 429"/>
+    <circle cx="142" cy="413" r="12"/><circle cx="186" cy="225" r="12"/><circle cx="530" cy="85" r="12"/>
+    <path d="M146 325l17 17m0-17-17 17 M541 277l17 17m0-17-17 17 M576 392l17 17m0-17-17 17"/>
+  </g>
+</svg>
+    <a class="full-shot" href="/shots/04.webp"><img src="/shots/04-560.webp" srcset="/shots/04-560.webp 560w, /shots/04-840.webp 840w, /shots/04.webp 1320w" sizes="(max-width: 400px) 56vw, (max-width: 760px) 224px, 248px" width="1320" height="2868" decoding="async" fetchpriority="high" alt="My Team in Soccer Odds with a sample tournament path for Brazil. Open the full screenshot."></a>
+    <figcaption>My Team · Sample data in the iPhone app</figcaption>
+  </figure>
+</div></section>
+
+<section><div class="wrap">
+<p class="disclaim"><b>Independent app.</b> Soccer Odds 2026 is not affiliated with, endorsed by or connected to any soccer organization or governing body. Everything here is statistics and simulation, published for entertainment and information only. The app takes no bets, offers no real money gaming and links to no bookmaker.</p>
 <div class="facts">
 <div><b>104</b><span>matches archived on this site</span></div>
 <div><b>48</b><span>teams in 12 groups</span></div>
 <div><b>10,000</b><span>simulated tournaments per update</span></div>
-<div><b>6 h</b><span>between feed refreshes</span></div>
+<div><b>4</b><span>games with a gap below five points</span></div>
 </div>
 </div></section>
 
 <section class="band"><div class="wrap">
 <p class="eyebrow">What you see on screen</p>
-<h2>Three screens, one idea</h2>
-<p style="max-width:38rem">Every number in the app comes from the same place: the odds the betting market
-is publishing right now, cleaned of the bookmaker margin and pushed through one goal model.</p>
-<div class="shots"><figure><img src="/shots/01.webp" width="221" height="480" alt="Soccer Odds 2026 fixture list on iPhone, showing win, draw and win probabilities and the likeliest scoreline for each match" loading="lazy"><figcaption>Every fixture with its probability split and the likeliest scoreline.</figcaption></figure><figure><img src="/shots/02.webp" width="221" height="480" alt="Match detail screen in Soccer Odds 2026 with the outcome split, the probability movement chart and the most likely scorelines" loading="lazy"><figcaption>One match in full: the outcome split, how it moved, and the leading scorelines.</figcaption></figure><figure><img src="/shots/03.webp" width="221" height="480" alt="Tournament screen in Soccer Odds 2026 ranking all 48 teams by simulated title probability" loading="lazy"><figcaption>Ten thousand simulated tournaments, ranked by title probability.</figcaption></figure></div>
+<h2>From the fixture list to a single match</h2>
+<p style="max-width:38rem">These are real iPhone screens with sample teams and scores. Select a screenshot to see it at full resolution. Historical forecasts are in the <a href="/closest-world-cup-2026-matches.html">web archive</a>.</p>
+<div class="shots"><figure><a class="full-shot" href="/shots/01.webp"><img src="/shots/01-560.webp" srcset="/shots/01-560.webp 560w, /shots/01-840.webp 840w, /shots/01.webp 1320w" sizes="(max-width: 347px) 68vw, 236px" decoding="async" width="1320" height="2868" alt="Soccer Odds 2026 fixture list on iPhone, showing win, draw and win probabilities and the likeliest scoreline for each match" loading="lazy"></a><figcaption>Every fixture with its probability split and the likeliest scoreline.</figcaption></figure><figure><a class="full-shot" href="/shots/02.webp"><img src="/shots/02-560.webp" srcset="/shots/02-560.webp 560w, /shots/02-840.webp 840w, /shots/02.webp 1320w" sizes="(max-width: 347px) 68vw, 236px" decoding="async" width="1320" height="2868" alt="Match detail screen in Soccer Odds 2026 with the outcome split, the probability movement chart and the most likely scorelines" loading="lazy"></a><figcaption>See how estimates moved for a single game.</figcaption></figure><figure><a class="full-shot" href="/shots/03.webp"><img src="/shots/03-560.webp" srcset="/shots/03-560.webp 560w, /shots/03-840.webp 840w, /shots/03.webp 1320w" sizes="(max-width: 347px) 68vw, 236px" decoding="async" width="1320" height="2868" alt="Tournament screen in Soccer Odds 2026 showing sample title chances for ten teams" loading="lazy"></a><figcaption>Ten thousand simulated tournaments, ranked by title probability.</figcaption></figure></div>
 </div></section>
 
 <section><div class="wrap">
@@ -342,16 +403,13 @@ team.</li>
 the Dixon-Coles factor that lifts 0:0 and 1:1 and trims 1:0 and 0:1. Every market shown in the app is
 read off that one grid, so the numbers can never contradict each other.</li>
 </ol>
-<p>Nothing is computed on the phone. The job runs every six hours and publishes one JSON file, which the
-app downloads and caches. That is also why the app is free to run at any download volume.</p>
+<p>A scheduled job publishes the estimates. The iPhone app downloads and caches the data.</p>
 </div></section>
 
 <section><div class="wrap">
 <h2>The 2026 archive, on this site</h2>
 <div class="prose">
-<p>The tournament ran from 11 June to 19 July 2026, and every one of its 104 matches was priced by the
-market before kick-off. Those numbers are collected here, group by group and round by round. They are
-the record of what the market expected, published before the matches were played.</p>
+<p><a href="/closest-world-cup-2026-matches.html">Compare all 104 pregame forecasts by team</a>. Each estimate uses the last archived sample before the kickoff time listed in that sample. The downloadable data includes both timestamps.</p>
 </div>
 <div class="links">
 <a href="/world-cup-2026-groups.html"><b>Groups A to L</b><span>The full draw, all 48 teams, and the
@@ -362,13 +420,13 @@ knockout matches from the round of 32 to the final.</span></a>
 a ten thousand run simulation, taken the evening before the opening match.</span></a>
 </div>
 
-<h3>The five most one-sided matches of the tournament</h3>
-<div class="tscroll"><table><caption>Market consensus before kick-off. Percentages are for the result after 90 minutes.</caption><thead><tr><th scope="col">Match</th><th scope="col">Home</th><th scope="col">Draw</th><th scope="col">Away</th><th scope="col">Likeliest score</th></tr></thead><tbody><tr><th scope="row">Germany v Curaçao<span class="ko">14 Jun, 17:00 UTC</span><span class="pbar" aria-hidden="true"><i style="width:92.6%"></i><i style="width:5.8%"></i><i style="width:1.6%"></i></span></th><td class="pct lead">92.6%</td><td class="pct">5.8%</td><td class="pct">1.6%</td><td>3:0 <span style="color:var(--fg-2)">13.1%</span></td></tr><tr><th scope="row">USA v Australia<span class="ko">19 Jun, 19:00 UTC</span><span class="pbar" aria-hidden="true"><i style="width:92%"></i><i style="width:7.6%"></i><i style="width:0.4%"></i></span></th><td class="pct lead">92%</td><td class="pct">7.6%</td><td class="pct">0.4%</td><td>2:0 <span style="color:var(--fg-2)">22.5%</span></td></tr><tr><th scope="row">Mexico v Ecuador<span class="ko">1 Jul, 02:00 UTC</span><span class="pbar" aria-hidden="true"><i style="width:91.5%"></i><i style="width:8.3%"></i><i style="width:0.2%"></i></span></th><td class="pct lead">91.5%</td><td class="pct">8.3%</td><td class="pct">0.2%</td><td>2:0 <span style="color:var(--fg-2)">24.9%</span></td></tr><tr><th scope="row">Spain v Cape Verde<span class="ko">15 Jun, 16:00 UTC</span><span class="pbar" aria-hidden="true"><i style="width:89.7%"></i><i style="width:8.1%"></i><i style="width:2.3%"></i></span></th><td class="pct lead">89.7%</td><td class="pct">8.1%</td><td class="pct">2.3%</td><td>3:0 <span style="color:var(--fg-2)">14.2%</span></td></tr><tr><th scope="row">France v Senegal<span class="ko">16 Jun, 19:02 UTC</span><span class="pbar" aria-hidden="true"><i style="width:89.6%"></i><i style="width:10.2%"></i><i style="width:0.2%"></i></span></th><td class="pct lead">89.6%</td><td class="pct">10.2%</td><td class="pct">0.2%</td><td>2:0 <span style="color:var(--fg-2)">25.8%</span></td></tr></tbody></table></div>
+<h3>The five widest pregame gaps</h3>
+<div class="tscroll"><table><caption>Market consensus before kick-off. Percentages are for the result after 90 minutes.</caption><thead><tr><th scope="col">Match</th><th scope="col">Home</th><th scope="col">Draw</th><th scope="col">Away</th><th scope="col">Likeliest score</th></tr></thead><tbody><tr><th scope="row">Germany v Curaçao<span class="ko">14 Jun, 17:00 UTC</span><span class="pbar" aria-hidden="true"><i style="width:92.6%"></i><i style="width:5.8%"></i><i style="width:1.6%"></i></span></th><td class="pct lead">92.6%</td><td class="pct">5.8%</td><td class="pct">1.6%</td><td>3:0 <span style="color:var(--fg-2)">13.1%</span></td></tr><tr><th scope="row">Spain v Cape Verde<span class="ko">15 Jun, 16:00 UTC</span><span class="pbar" aria-hidden="true"><i style="width:89.7%"></i><i style="width:8.1%"></i><i style="width:2.3%"></i></span></th><td class="pct lead">89.7%</td><td class="pct">8.1%</td><td class="pct">2.3%</td><td>3:0 <span style="color:var(--fg-2)">14.2%</span></td></tr><tr><th scope="row">France v Iraq<span class="ko">22 Jun, 21:00 UTC</span><span class="pbar" aria-hidden="true"><i style="width:89.3%"></i><i style="width:8.3%"></i><i style="width:2.4%"></i></span></th><td class="pct lead">89.3%</td><td class="pct">8.3%</td><td class="pct">2.4%</td><td>3:0 <span style="color:var(--fg-2)">14.1%</span></td></tr><tr><th scope="row">Spain v Saudi Arabia<span class="ko">21 Jun, 16:00 UTC</span><span class="pbar" aria-hidden="true"><i style="width:87.7%"></i><i style="width:9.3%"></i><i style="width:3%"></i></span></th><td class="pct lead">87.7%</td><td class="pct">9.3%</td><td class="pct">3%</td><td>3:0 <span style="color:var(--fg-2)">13.6%</span></td></tr><tr><th scope="row">Brazil v Haiti<span class="ko">20 Jun, 00:30 UTC</span><span class="pbar" aria-hidden="true"><i style="width:86.5%"></i><i style="width:10%"></i><i style="width:3.5%"></i></span></th><td class="pct lead">86.5%</td><td class="pct">10%</td><td class="pct">3.5%</td><td>3:0 <span style="color:var(--fg-2)">12.7%</span></td></tr></tbody></table></div>
 
-<h3>The five closest matches of the tournament</h3>
-<div class="tscroll"><table><caption>Market consensus before kick-off. Both semi-finals are on this list.</caption><thead><tr><th scope="col">Match</th><th scope="col">Home</th><th scope="col">Draw</th><th scope="col">Away</th><th scope="col">Likeliest score</th></tr></thead><tbody><tr><th scope="row">Paraguay v Australia<span class="ko">26 Jun, 02:00 UTC</span><span class="pbar" aria-hidden="true"><i style="width:33%"></i><i style="width:33.2%"></i><i style="width:33.8%"></i></span></th><td class="pct">33%</td><td class="pct">33.2%</td><td class="pct lead">33.8%</td><td>0:0 <span style="color:var(--fg-2)">14.8%</span></td></tr><tr><th scope="row">England v Argentina<span class="ko">15 Jul, 19:00 UTC</span><span class="pbar" aria-hidden="true"><i style="width:35.3%"></i><i style="width:30.5%"></i><i style="width:34.2%"></i></span></th><td class="pct lead">35.3%</td><td class="pct">30.5%</td><td class="pct">34.2%</td><td>1:1 <span style="color:var(--fg-2)">14.3%</span></td></tr><tr><th scope="row">France v Spain<span class="ko">14 Jul, 19:00 UTC</span><span class="pbar" aria-hidden="true"><i style="width:36.8%"></i><i style="width:29.1%"></i><i style="width:34%"></i></span></th><td class="pct lead">36.8%</td><td class="pct">29.1%</td><td class="pct">34%</td><td>1:1 <span style="color:var(--fg-2)">13.9%</span></td></tr><tr><th scope="row">Egypt v Iran<span class="ko">27 Jun, 03:00 UTC</span><span class="pbar" aria-hidden="true"><i style="width:36.9%"></i><i style="width:32.7%"></i><i style="width:30.4%"></i></span></th><td class="pct lead">36.9%</td><td class="pct">32.7%</td><td class="pct">30.4%</td><td>1:1 <span style="color:var(--fg-2)">14.6%</span></td></tr><tr><th scope="row">Ivory Coast v Ecuador<span class="ko">14 Jun, 23:00 UTC</span><span class="pbar" aria-hidden="true"><i style="width:29.6%"></i><i style="width:32.8%"></i><i style="width:37.6%"></i></span></th><td class="pct">29.6%</td><td class="pct">32.8%</td><td class="pct lead">37.6%</td><td>1:1 <span style="color:var(--fg-2)">14.5%</span></td></tr></tbody></table></div>
+<h3>The five smallest pregame gaps</h3>
+<div class="tscroll"><table><caption>Market consensus before kick-off. Ranked by the absolute gap between the two win percentages.</caption><thead><tr><th scope="col">Match</th><th scope="col">Home</th><th scope="col">Draw</th><th scope="col">Away</th><th scope="col">Likeliest score</th></tr></thead><tbody><tr><th scope="row">Paraguay v Australia<span class="ko">26 Jun, 02:00 UTC</span><span class="pbar" aria-hidden="true"><i style="width:33%"></i><i style="width:33.2%"></i><i style="width:33.8%"></i></span></th><td class="pct">33%</td><td class="pct">33.2%</td><td class="pct lead">33.8%</td><td>0:0 <span style="color:var(--fg-2)">14.8%</span></td></tr><tr><th scope="row">England v Argentina<span class="ko">15 Jul, 19:00 UTC</span><span class="pbar" aria-hidden="true"><i style="width:35.2%"></i><i style="width:30.6%"></i><i style="width:34.2%"></i></span></th><td class="pct lead">35.2%</td><td class="pct">30.6%</td><td class="pct">34.2%</td><td>1:1 <span style="color:var(--fg-2)">14.3%</span></td></tr><tr><th scope="row">South Korea v Czech Republic<span class="ko">12 Jun, 02:00 UTC</span><span class="pbar" aria-hidden="true"><i style="width:36%"></i><i style="width:30.1%"></i><i style="width:33.9%"></i></span></th><td class="pct lead">36%</td><td class="pct">30.1%</td><td class="pct">33.9%</td><td>1:1 <span style="color:var(--fg-2)">14.2%</span></td></tr><tr><th scope="row">USA v Belgium<span class="ko">7 Jul, 00:00 UTC</span><span class="pbar" aria-hidden="true"><i style="width:38.1%"></i><i style="width:26.2%"></i><i style="width:35.7%"></i></span></th><td class="pct lead">38.1%</td><td class="pct">26.2%</td><td class="pct">35.7%</td><td>1:1 <span style="color:var(--fg-2)">12.2%</span></td></tr><tr><th scope="row">Egypt v Iran<span class="ko">27 Jun, 03:00 UTC</span><span class="pbar" aria-hidden="true"><i style="width:36.9%"></i><i style="width:32.7%"></i><i style="width:30.4%"></i></span></th><td class="pct lead">36.9%</td><td class="pct">32.7%</td><td class="pct">30.4%</td><td>1:1 <span style="color:var(--fg-2)">14.6%</span></td></tr></tbody></table></div>
 <p class="legend"><b>Reading the bar:</b> <span><i class="key h"></i>home win</span><span><i class="key d"></i>draw</span><span><i class="key a"></i>away win</span><span>Percentages are the fair market consensus after the bookmaker margin is removed.</span></p>
-<div class="cta"><a class="aso-badge" href="https://apps.apple.com/app/id6775278722?ct=archive&amp;mt=8&amp;pt=128877661" data-aso-cta="archive" aria-label="Download Soccer Odds 2026 on the App Store"><img src="/app-store-badge.svg" alt="Download on the App Store" width="165" height="55" loading="lazy"></a><p class="cta-note">See the same numbers on your phone.</p></div>
+<div class="cta"><a class="aso-badge" href="https://apps.apple.com/app/id6775278722?ct=archive&amp;mt=8&amp;pt=128877661" data-aso-cta="archive" aria-label="Download Soccer Odds 2026 on the App Store"><img src="/app-store-badge.svg" alt="Download on the App Store" width="165" height="55" loading="lazy"></a><p class="cta-note">Explore the app when new fixtures are available.</p></div>
 </div></section>
 
 <hr class="rule">
@@ -391,21 +449,6 @@ place a bet, and no bets are taken here or in the app. Kick-off times are UTC.</
 </div>
 <p style="padding:1rem 1.5rem;margin:0;font-size:.875rem"><a href="https://lawoflarge.app/en/apps/soccer-odds-2026" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Soccer Odds 2026 in the Law of Large app collection</a></p>
 </footer>
-<!-- Funnel-Messung: Seitenaufruf -> App-Store-Klick.
-     Vercel Web Analytics ist cookielos; das Ereignis nennt nur den Platz des Knopfes. -->
-<script defer src="/_vercel/insights/script.js"></script>
-<script>
-(function(){
-  window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};
-  document.addEventListener('click',function(e){
-    var a=e.target.closest('a[href*="apps.apple.com"]');
-    if(!a)return;
-    va('event',{name:'appstore_click',data:{
-      placement:a.getAttribute('data-aso-cta')||'unmarked',
-      page:location.pathname
-    }});
-  },{capture:true,passive:true});
-})();
-</script>
+<script defer src="/analytics.js"></script>
 </body>
 </html>
