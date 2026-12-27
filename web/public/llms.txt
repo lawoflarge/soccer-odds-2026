@@ -1,6 +1,6 @@
 # Soccer Odds 2026
 
-> Soccer Odds 2026 is an independent iPhone app for sports statistics. The tournament ended on July 19, 2026. The app’s fixture feed is empty. The website maintains a dated pregame archive of all 104 matches for information and entertainment.
+> Soccer Odds 2026 is an independent iPhone app for sports statistics. The tournament ended on July 19, 2026. The website pairs archived pregame estimates for all 104 matches with their regulation scores. The live feed has no upcoming games.
 
 ## App
 - [Download on the App Store](https://apps.apple.com/us/app/soccer-odds-2026/id6775278722): Free, iOS, Sports.
@@ -8,15 +8,15 @@
 - [FAQ](https://soccer-odds-2026.vercel.app/#faq): What it is, where the predictions come from, whether it is gambling, and how accurate it is.
 
 ## How it works
-- For every match it aggregates the odds from multiple bookmakers and removes the built-in bookmaker margin (devig).
-- The de-margined odds are converted into fair win/draw/win probabilities and a statistical goal model.
-- Each match shows the single most likely scoreline plus goal markets: over/under 2.5 total goals and both teams to score.
-- Pick a favorite team and follow its predicted path through the tournament.
-- The result is the market consensus, meaning what the betting market in aggregate expects to happen.
+- Before kickoff the model removed the bookmaker margin, averaged the estimates across books and calculated the chances of a home win, draw and away win.
+- The archived forecasts include the most likely score, the chance of at least three goals and the chance that both teams would score.
+- The most likely outcome matched 64 of 104 results (61.5%). The three-outcome Brier score was 0.500. Both figures cover a single tournament through 90 minutes plus stoppage time. Extra time and shootouts are excluded.
 
 ## Reference pages
 - [Which World Cup games looked closest?](https://soccer-odds-2026.vercel.app/closest-world-cup-2026-matches.html) compares matchups by the difference between their win probabilities in regulation. The smallest gap was 0.8 points for Paraguay and Australia.
 - [All 104 pregame estimates as CSV](https://soccer-odds-2026.vercel.app/world-cup-2026-pregame.csv) includes UTC sample and kickoff times, the three probabilities, goal markets and leading scorelines.
+- [Regulation scores for all 104 games](https://soccer-odds-2026.vercel.app/regulation-2026.csv) gives each final cutoff and the goals through stoppage time.
+- [Scoring method and results](https://soccer-odds-2026.vercel.app/closest-world-cup-2026-matches.html#accuracy) explains the 64 correct forecasts and three-outcome Brier score.
 - [World Cup 2026 groups](https://soccer-odds-2026.vercel.app/world-cup-2026-groups.html): The full draw, all 48 teams in 12 groups, and the market probability split for all 72 group matches.
 - [World Cup 2026 bracket](https://soccer-odds-2026.vercel.app/world-cup-2026-bracket.html): The knockout format and all 32 knockout matches from the round of 32 to the final on 19 July 2026.
 - [World Cup 2026 title probabilities](https://soccer-odds-2026.vercel.app/world-cup-2026-title-probabilities.html): Title and survival probabilities for all 48 teams from a 10,000 run simulation taken before the opening match.
@@ -26,9 +26,9 @@
 - [Prediction pool guide](https://soccer-odds-2026.vercel.app/prediction-pool-guide.html): Using probabilities in an office pool or a Kicktipp round.
 
 ## Independence and disclaimer
-- Independent app; not affiliated with, endorsed by, or connected to any football organization or governing body.
-- No betting and no real-money gaming; the app accepts no bets.
-- Predictions reflect the market and are not guaranteed; all data is for entertainment and information only.
+- Independent of soccer organizations and governing bodies.
+- The app accepts no bets and has no real-money gaming.
+- Predictions reflect the market and carry no guarantee. The data is for entertainment and information only.
 
 ## Privacy
 - No account and no sign-up. A selected favorite team is stored only on your device.

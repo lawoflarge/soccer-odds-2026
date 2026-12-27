@@ -13,10 +13,16 @@ struct TrackRecordView: View {
                 if let r = record {
                     headerCard(r)
                     marketsCard(r)
-                } else {
+                    disclaimer
+                } else if trackService.isLoading {
                     loadingPlaceholder
+                } else {
+                    ContentUnavailableView(
+                        "Track record unavailable",
+                        systemImage: "chart.bar",
+                        description: Text("The archive contains pregame estimates. Verified match results are needed to measure accuracy.")
+                    )
                 }
-                disclaimer
             }
             .padding(Theme.s4)
         }
@@ -54,7 +60,7 @@ struct TrackRecordView: View {
                 Text("Market").frame(maxWidth: .infinity, alignment: .leading)
                 Text("N").frame(width: 30, alignment: .trailing)
                 Text("Brier").frame(width: 55, alignment: .trailing)
-                Text("Hit%").frame(width: 45, alignment: .trailing)
+                Text("Hit rate").frame(width: 62, alignment: .trailing)
             }
             .font(.caption.bold())
             .foregroundStyle(.secondary)
@@ -79,13 +85,12 @@ struct TrackRecordView: View {
                 .font(.caption.bold()).monospacedDigit()
                 .frame(width: 30, alignment: .trailing)
                 .foregroundStyle(.secondary)
-            Text(String(format: "%.2f", rec.brier))
+            Text(rec.brier, format: .number.precision(.fractionLength(3)))
                 .font(.caption.bold()).monospacedDigit()
                 .frame(width: 55, alignment: .trailing)
-                .foregroundStyle(brierColor(rec.brier))
-            Text(String(format: "%.0f%%", rec.hitRate * 100))
+            Text(Pct.percent(rec.hitRate * 100))
                 .font(.caption.bold()).monospacedDigit()
-                .frame(width: 45, alignment: .trailing)
+                .frame(width: 62, alignment: .trailing)
                 .foregroundStyle(hitColor(rec.hitRate))
         }
     }
@@ -93,15 +98,12 @@ struct TrackRecordView: View {
     private func marketLabel(_ key: String) -> String {
         switch key {
         case "1x2": return "1X2"
-        case "over_2_5": return "Over 2.5"
-        case "btts": return "BTTS"
+        case "over_2_5": return String(localized: "Over 2.5")
+        case "btts": return String(localized: "Both teams score")
         default: return key.replacingOccurrences(of: "_", with: " ").capitalized
         }
     }
 
-    private func brierColor(_ v: Double) -> Color {
-        v < 0.2 ? Theme.accent : v < 0.3 ? Theme.gold : Color.orange
-    }
     private func hitColor(_ v: Double) -> Color {
         v >= 0.6 ? Theme.accent : v >= 0.5 ? Theme.gold : Color.orange
     }
@@ -115,7 +117,7 @@ struct TrackRecordView: View {
     }
 
     private var disclaimer: some View {
-        Text("Track record builds live as matches are settled during the tournament.")
+        Text("We checked forecasts against scores after 90 minutes plus stoppage time. Hit rate counts correct picks. Lower Brier scores mean smaller probability errors. The scale runs to 2 for a win, draw or loss and to 1 for two outcomes. Results from openfootball.")
             .font(.caption2).foregroundStyle(.secondary)
             .multilineTextAlignment(.center)
             .padding(.bottom, Theme.s4)

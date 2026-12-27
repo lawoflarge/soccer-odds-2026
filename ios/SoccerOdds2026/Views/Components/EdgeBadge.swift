@@ -1,7 +1,7 @@
 // ios/SoccerOdds2026/Views/Components/EdgeBadge.swift
 import SwiftUI
 
-/// Zeigt "+3.2% AWAY VALUE" wenn ein Edge vorhanden ist. Nil-safe.
+/// The comparison is an estimate based on archived lines.
 struct EdgeBadge: View {
     let edge: MatchEdge?        // MatchEdge = Plan-4-Typ {side: String, valuePct: Double}
 
@@ -10,13 +10,22 @@ struct EdgeBadge: View {
             HStack(spacing: 4) {
                 Image(systemName: "bolt.fill")
                     .font(.caption2)
-                Text("+\(String(format: "%.1f", e.valuePct))% \(e.side.uppercased()) VALUE")
+                Text("\(sideLabel(e.side)) · +\(Pct.percent(e.valuePct, digits: 1)) est.")
                     .font(.system(.caption, design: .rounded).weight(.bold))
             }
             .foregroundStyle(Theme.gold)
             .padding(.horizontal, 8)
             .padding(.vertical, 4)
             .background(Theme.gold.opacity(0.15), in: Capsule())
+        }
+    }
+
+    private func sideLabel(_ side: String) -> String {
+        switch side {
+        case "home": String(localized: "Home")
+        case "draw": String(localized: "Draw")
+        case "away": String(localized: "Away")
+        default: side
         }
     }
 }

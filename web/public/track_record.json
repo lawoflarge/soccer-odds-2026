@@ -1,0 +1,21 @@
+{
+  "updated_at": "2026-12-27T02:48:00.636Z",
+  "settled_matches": 104,
+  "by_market": {
+    "1x2": {
+      "n": 104,
+      "brier": 0.5,
+      "hit_rate": 0.615
+    },
+    "over_2_5": {
+      "n": 104,
+      "brier": 0.238,
+      "hit_rate": 0.567
+    },
+    "btts": {
+      "n": 104,
+      "brier": 0.248,
+      "hit_rate": 0.548
+    }
+  }
+}

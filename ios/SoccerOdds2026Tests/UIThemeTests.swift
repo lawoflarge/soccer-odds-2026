@@ -23,7 +23,7 @@ final class UIThemeTests: XCTestCase {
     }
 
     func testPhaseLabel_unknownIsTBD() {
-        XCTAssertEqual(Theme.phaseLabel(nil), "TBD")
+        XCTAssertEqual(Theme.phaseLabel(nil), String(localized: "TBD"))
     }
 
     // ProGate: wenn isPro=true, darf kein Blur aktiv sein

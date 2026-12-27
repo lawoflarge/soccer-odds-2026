@@ -11,7 +11,7 @@ struct OddsSparkline: View {
     var body: some View {
         if snapshots.count < 2 {
             // Zu wenig Datenpunkte: Platzhalter
-            Text("Movement data builds over tournament")
+            Text("No pregame history available")
                 .font(.caption2)
                 .foregroundStyle(.secondary)
                 .frame(maxWidth: .infinity, minHeight: height)
@@ -24,9 +24,9 @@ struct OddsSparkline: View {
             .frame(height: height)
             // Legende
             HStack(spacing: Theme.s3) {
-                legendItem("H", Theme.home)
-                legendItem("D", Theme.draw)
-                legendItem("A", Theme.away)
+                legendItem("Home", Theme.home)
+                legendItem("Draw", Theme.draw)
+                legendItem("Away", Theme.away)
             }
             .font(.caption2)
             .foregroundStyle(.secondary)
@@ -47,7 +47,7 @@ struct OddsSparkline: View {
         ctx.stroke(path, with: .color(Color(color)), lineWidth: 2)
     }
 
-    private func legendItem(_ label: String, _ color: Color) -> some View {
+    private func legendItem(_ label: LocalizedStringKey, _ color: Color) -> some View {
         HStack(spacing: 2) {
             Circle().fill(color).frame(width: 6, height: 6)
             Text(label)

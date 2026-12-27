@@ -11,13 +11,19 @@ final class TrackRecordService {
     private let url: URL
     private let session: URLSession
     private let cacheURL: URL
+    private let isArchive: Bool
 
-    init(url: URL = Config.trackRecordURL, session: URLSession = .shared) {
+    init(url: URL = Config.trackRecordURL, session: URLSession = .shared, archive: TrackRecord? = nil) {
+        self.isArchive = archive != nil
         self.url = url
         self.session = session
         let caches = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask)[0]
         self.cacheURL = caches.appendingPathComponent("track_record.json")
-        loadFromCache()
+        if let archive {
+            trackRecord = archive
+        } else {
+            loadFromCache()
+        }
     }
 
     static func decode(_ data: Data) throws -> TrackRecord {
@@ -37,6 +43,7 @@ final class TrackRecordService {
     }
 
     func refresh() async {
+        guard !isArchive else { return }
         #if DEBUG
         if ProcessInfo.processInfo.arguments.contains("-screenshotData") {
             if let u = Bundle.main.url(forResource: "sample-track-record", withExtension: "json"),

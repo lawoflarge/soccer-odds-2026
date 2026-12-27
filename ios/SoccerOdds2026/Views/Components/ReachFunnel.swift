@@ -12,10 +12,10 @@ struct ReachFunnel: View {
         VStack(alignment: .leading, spacing: Theme.s2) {
             ForEach(Array(rounds.enumerated()), id: \.offset) { idx, r in
                 HStack(spacing: Theme.s3) {
-                    Text(r.label)
+                    Text(roundLabel(r.label))
                         .font(.caption)
                         .foregroundStyle(.secondary)
-                        .frame(width: 36, alignment: .leading)
+                        .frame(width: 92, alignment: .leading)
                     GeometryReader { geo in
                         let w = geo.size.width * (appeared ? r.pct / 100 : 0)
                         let color = r.label == "Title" ? Theme.gold : Theme.accent
@@ -26,14 +26,27 @@ struct ReachFunnel: View {
                                        value: appeared)
                     }
                     .frame(height: 18)
-                    Text("\(String(format: "%.0f", r.pct))%")
+                    Text(Pct.percent(r.pct, digits: 1))
                         .font(.caption)
                         .monospacedDigit()
                         .foregroundStyle(.secondary)
-                        .frame(width: 36, alignment: .trailing)
+                        .fixedSize(horizontal: true, vertical: false)
+                        .frame(minWidth: 52, alignment: .trailing)
                 }
             }
         }
         .onAppear { appeared = true }
+    }
+
+    private func roundLabel(_ id: String) -> String {
+        switch id {
+        case "R32": Theme.phaseLabel("round_of_32")
+        case "R16": Theme.phaseLabel("round_of_16")
+        case "QF": Theme.phaseLabel("qf")
+        case "SF": Theme.phaseLabel("sf")
+        case "Final": Theme.phaseLabel("final")
+        case "Title": String(localized: "Champion")
+        default: id
+        }
     }
 }

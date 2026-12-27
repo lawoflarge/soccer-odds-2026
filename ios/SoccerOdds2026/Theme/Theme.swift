@@ -45,14 +45,14 @@ enum Theme {
     /// Lesbare Phasen-Bezeichnung
     static func phaseLabel(_ phase: String?) -> String {
         switch phase {
-        case "group":       return "Group Stage"
-        case "round_of_32": return "Round of 32"
-        case "round_of_16": return "Round of 16"
-        case "qf":          return "Quarter-Final"
-        case "sf":          return "Semi-Final"
-        case "third":       return "3rd Place"
-        case "final":       return "Final"
-        default:            return "TBD"
+        case "group":       return String(localized: "Group stage")
+        case "round_of_32": return String(localized: "Round of 32")
+        case "round_of_16": return String(localized: "Round of 16")
+        case "qf":          return String(localized: "Quarterfinal")
+        case "sf":          return String(localized: "Semifinal")
+        case "third":       return String(localized: "Third place")
+        case "final":       return String(localized: "Final")
+        default:            return String(localized: "TBD")
         }
     }
 }
@@ -94,6 +94,11 @@ extension View {
 /// Ausreisser aus der Pipeline haette die Spielliste fuer alle zum Absturz
 /// gebracht. Fachliche Grenze: ein Prozentsatz liegt zwischen 0 und 100.
 enum Pct {
+    /// Archive probabilities are already in percentage points.
+    static func percent(_ value: Double, digits: Int = 0, locale: Locale = .current) -> String {
+        (value / 100).formatted(.percent.precision(.fractionLength(digits)).locale(locale))
+    }
+
     /// Auf 0...100 begrenzter, gerundeter Prozentwert.
     static func int(_ value: Double) -> Int {
         guard value.isFinite else { return 0 }

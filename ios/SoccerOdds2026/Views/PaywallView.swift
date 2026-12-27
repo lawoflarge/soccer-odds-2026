@@ -7,6 +7,7 @@ import StoreKit
 struct PaywallView: View {
 
     @Environment(ProStore.self) private var store
+    @Environment(ConsentManager.self) private var consent
     @Environment(\.dismiss) private var dismiss
 
     @State private var isPurchasing = false
@@ -15,13 +16,13 @@ struct PaywallView: View {
 
     // MARK: - Pro feature list
 
-    private let features: [(icon: String, title: String, subtitle: String)] = [
-        ("chart.line.uptrend.xyaxis",     "Edge Detection",         "See which side the market undervalues"),
-        ("arrow.up.arrow.down",           "Line Movement",          "Track how odds shift before kick-off"),
-        ("trophy.fill",                   "Tournament Simulation",  "10,000 Monte-Carlo runs per update"),
-        ("bolt.fill",                     "xG + Extra Markets",     "Expected goals, Over 1.5/3.5, BTTS detail"),
-        ("checkmark.seal.fill",           "Track Record",           "Live Brier score, see the model earn trust"),
-        ("nosign",                        "Ad-free",                "No banners, ever"),
+    private let features: [(icon: String, title: LocalizedStringKey, subtitle: LocalizedStringKey)] = [
+        ("chart.line.uptrend.xyaxis",     "Pregame odds comparison", "See historical estimates on 84 matches"),
+        ("arrow.up.arrow.down",           "Odds history",           "Explore changes leading up to kickoff"),
+        ("trophy.fill",                   "Tournament simulation",  "See the outlook from 10,000 runs before the first game"),
+        ("bolt.fill",                     "Expected goals",         "Compare xG and the chances of over 1.5 or 3.5 goals"),
+        ("checkmark.seal.fill",           "Full track record",      "See the over 2.5 goals scorecard for all 104 matches"),
+        ("nosign",                        "Ad-free",                "Remove banners and full-screen ads"),
     ]
 
     // MARK: - Body
@@ -60,7 +61,12 @@ struct PaywallView: View {
             }
         }
         .preferredColorScheme(.dark)
-        .task { await store.loadProducts() }
+        .onChange(of: store.isPro, initial: true) { _, unlocked in
+            if unlocked { dismiss() }
+        }
+        .task {
+            if !store.isPro { await store.loadProducts() }
+        }
     }
 
     // MARK: - Sub-views
@@ -96,7 +102,7 @@ struct PaywallView: View {
                 .font(.system(.title, design: .rounded, weight: .bold))
                 .foregroundStyle(.white)
 
-            Text("Quant-edge analysis for the World Cup 2026")
+            Text("Explore the 2026 pregame archive")
                 .font(.subheadline)
                 .foregroundStyle(.white.opacity(0.65))
                 .multilineTextAlignment(.center)
@@ -106,9 +112,9 @@ struct PaywallView: View {
 
     private var featureList: some View {
         VStack(spacing: 0) {
-            ForEach(features, id: \.title) { f in
+            ForEach(features, id: \.icon) { f in
                 featureRow(icon: f.icon, title: f.title, subtitle: f.subtitle)
-                if f.title != features.last?.title {
+                if f.icon != features.last?.icon {
                     Divider()
                         .background(.white.opacity(0.1))
                         .padding(.leading, 60)
@@ -127,7 +133,7 @@ struct PaywallView: View {
         .padding(.horizontal, 16)
     }
 
-    private func featureRow(icon: String, title: String, subtitle: String) -> some View {
+    private func featureRow(icon: String, title: LocalizedStringKey, subtitle: LocalizedStringKey) -> some View {
         HStack(spacing: 14) {
             Image(systemName: icon)
                 .font(.system(size: 18, weight: .semibold))
@@ -157,7 +163,7 @@ struct PaywallView: View {
         HStack(spacing: 10) {
             Image(systemName: "chart.bar.xaxis")
                 .foregroundStyle(Color(hex: "ffd24a"))
-            Text("Track Record grows live, every settled match sharpens the model score.")
+            Text("Historical forecasts use regulation time. You can already reveal the 90-minute score for free.")
                 .font(.caption)
                 .foregroundStyle(.white.opacity(0.6))
                 .multilineTextAlignment(.leading)
@@ -166,26 +172,33 @@ struct PaywallView: View {
     }
 
     private var purchaseButton: some View {
-        Button {
-            Task { await doPurchase() }
+        let offer = store.products.first(where: { $0.id == ProStore.productID })
+        let buttonTitle = if let price = offer?.displayPrice {
+            String(localized: "Unlock Pro for \(price)")
+        } else {
+            String(localized: "Load price")
+        }
+        return Button {
+            Task { await doPurchase(offer) }
         } label: {
             HStack {
                 if isPurchasing {
                     ProgressView()
                         .tint(.black)
                 } else {
-                    Text(priceLabel)
+                    Text(buttonTitle)
                         .font(.system(.body, weight: .bold))
                         .foregroundStyle(.black)
                 }
             }
             .frame(maxWidth: .infinity)
-            .frame(height: 54)
+            .padding(.horizontal, 12)
+            .frame(minHeight: 54)
             .background(Color(hex: "ffd24a"))
             .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
         }
-        .disabled(isPurchasing || isRestoring)
-        .accessibilityLabel("Purchase Pro for \(priceLabel)")
+        .disabled(isPurchasing || isRestoring || consent.presentingPrompt || !store.canStartCheckout)
+        .accessibilityLabel(buttonTitle)
     }
 
     private var restoreButton: some View {
@@ -200,54 +213,53 @@ struct PaywallView: View {
                     .foregroundStyle(.white.opacity(0.55))
             }
         }
-        .disabled(isPurchasing || isRestoring)
+        .disabled(isPurchasing || isRestoring || consent.presentingPrompt || !store.canStartRestore)
     }
 
     private var legalNote: some View {
-        Group {
-            if let msg = errorMessage {
+        VStack(spacing: 8) {
+            if let msg = errorMessage ?? store.checkoutNotice {
                 Text(msg)
                     .font(.caption)
-                    .foregroundStyle(.red.opacity(0.8))
-                    .multilineTextAlignment(.center)
-                    .padding(.horizontal, 32)
-            } else {
-                Text("One-time purchase. No subscription. Automatically restored on your other devices.")
-                    .font(.caption2)
-                    .foregroundStyle(.white.opacity(0.35))
-                    .multilineTextAlignment(.center)
-                    .padding(.horizontal, 32)
+                    .foregroundStyle(.white)
             }
+            if store.canConfirmDecline {
+                Button("My request was declined. Clear reminder.") {
+                    store.clearDeclinedRequest()
+                    errorMessage = nil
+                }
+                .disabled(isRestoring || isPurchasing || !store.canStartRestore)
+            }
+            Text("One-time purchase. No subscription. Restore on other devices with the same Apple Account.")
+                .font(.caption)
+                .foregroundStyle(.white.opacity(0.75))
         }
-    }
-
-    // MARK: - Helpers
-
-    private var priceLabel: String {
-        store.products.first(where: { $0.id == ProStore.productID })?.displayPrice ?? "Get Pro"
+        .multilineTextAlignment(.center)
+        .padding(.horizontal, 24)
     }
 
     // MARK: - Actions
 
-    private func doPurchase() async {
+    private func doPurchase(_ offer: Product?) async {
+        guard !isPurchasing, !isRestoring, !consent.presentingPrompt else { return }
         isPurchasing = true
         errorMessage = nil
         defer { isPurchasing = false }
         do {
-            try await store.purchase()
-            if store.isPro { dismiss() }
+            _ = try await store.respond(to: offer)
         } catch {
             errorMessage = error.localizedDescription
         }
     }
 
     private func doRestore() async {
+        guard !isPurchasing, !isRestoring, !consent.presentingPrompt else { return }
         isRestoring = true
         errorMessage = nil
         defer { isRestoring = false }
         do {
             try await store.restore()
-            if store.isPro { dismiss() }
+            if store.canStartCheckout { errorMessage = String(localized: "No Pro purchase was found for this Apple Account.") }
         } catch {
             errorMessage = error.localizedDescription
         }
@@ -275,4 +287,5 @@ private extension Color {
 #Preview {
     PaywallView()
         .environment(ProStore())
+        .environment(ConsentManager())
 }

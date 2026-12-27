@@ -157,7 +157,7 @@
         <tr><th scope="row"><span>Netherlands</span> v <span>Morocco</span><small>2026-06-30</small></th><td>40.6%</td><td>29.4%</td><td>30.0%</td><td>10.6</td></tr>
         <tr><th scope="row"><span>Ghana</span> v <span>Panama</span><small>2026-06-17</small></th><td>40.8%</td><td>30.2%</td><td>29.0%</td><td>11.8</td></tr>
         <tr><th scope="row"><span>Algeria</span> v <span>Austria</span><small>2026-06-28</small></th><td>26.8%</td><td>33.6%</td><td>39.6%</td><td>12.8</td></tr>
-        <tr><th scope="row"><span>Spain</span> v <span>Argentina</span><small>2026-07-19</small></th><td>42.2%</td><td>29.7%</td><td>28.2%</td><td>14.0</td></tr>
+        <tr><th scope="row"><span>Spain</span> v <span>Argentina</span><small>2026-07-19</small></th><td>41.6%</td><td>29.8%</td><td>28.6%</td><td>13.0</td></tr>
         <tr><th scope="row"><span>Australia</span> v <span>Egypt</span><small>2026-07-03</small></th><td>26.3%</td><td>31.4%</td><td>42.3%</td><td>16.0</td></tr>
         <tr><th scope="row"><span>Switzerland</span> v <span>Colombia</span><small>2026-07-07</small></th><td>26.6%</td><td>29.9%</td><td>43.5%</td><td>16.9</td></tr>
         <tr><th scope="row"><span>Colombia</span> v <span>Portugal</span><small>2026-06-27</small></th><td>28.3%</td><td>26.2%</td><td>45.5%</td><td>17.2</td></tr>
@@ -249,9 +249,16 @@
         <tr><th scope="row"><span>Germany</span> v <span>Curaçao</span><small>2026-06-14</small></th><td>92.6%</td><td>5.8%</td><td>1.6%</td><td>91.0</td></tr>
       </tbody>
     </table>
+    <section class="method" id="accuracy">
+      <h2>How often did the favorite win?</h2>
+      <p><strong>64 of 104 matches (61.5%).</strong> We compared the highest pregame probability with the result after 90 minutes plus stoppage time. In all 104 games, a team had the highest probability. A draw counts as a miss, including the 0–0 score in the final before extra time.</p>
+      <p>The three-outcome Brier score was <strong>0.500</strong>. For each outcome, we subtracted the actual result (1 or 0) from its probability, squared the difference and added the three numbers. We then averaged those totals over 104 matches. A perfect score is 0. Equal chances for each outcome would score 0.667. This comparison covers one tournament.</p>
+      <p>To reproduce the count, join the <a href="/world-cup-2026-pregame.csv" download>forecast CSV</a> and <a href="/regulation-2026.csv" download>regulation score CSV</a> by team pair and scheduled kickoff. Check that each forecast timestamp precedes the cutoff. Nine matches reached extra time. We excluded goals after regulation and penalty shootouts.</p>
+      <p>We used the public-domain <a href="https://github.com/openfootball/worldcup.json/blob/master/2026/worldcup.json">openfootball results</a> and checked all 104 scores against <a href="https://github.com/martj42/international_results">an independent list of match results and goal times</a>.</p>
+    </section>
     <section class="method" id="method">
       <h2>How we checked the forecasts</h2>
-      <p>We matched each fixture to the latest Soccer Odds 2026 feed update saved before its scheduled kickoff. We checked the timestamps in 189 archived feed versions that contained fixtures. For 24 games, the final record arrived after play was scheduled to start, so we used an earlier sample. The <a href="/world-cup-2026-pregame.csv" download>CSV</a> gives both timestamps in UTC, down to the second.</p>
+      <p>We checked 189 saved versions of the forecast feed that contained matches. For each game we used the last forecast before the earliest scheduled kickoff in the feed or the independent match schedule. For 25 games we excluded readings at or after that cutoff. Two sources gave different start times for the final. We used the earlier time, 19:00 UTC, so the Spain–Argentina estimate comes from 13:13 UTC. The <a href="/world-cup-2026-pregame.csv" download>forecast CSV</a> lists the observation time and the kickoff recorded in that snapshot. The <a href="/regulation-2026.csv" download>score CSV</a> includes the cutoff we used.</p>
       <p>The gap is the absolute difference between the two win percentages after <a href="/odds-to-probability.html">removing the bookmaker margin</a>. For Paraguay and Australia, 33.8 minus 33.0 gives 0.8. A small gap means the teams looked evenly matched. It says little about the likely number of goals.</p>
       <p>Each estimate covers 90 minutes plus stoppage time. Extra time and penalties are excluded. Samples range from just over a minute to about 58 hours before kickoff. Rounding to one decimal place can move a row total slightly above or below 100%. These are historical forecasts. For results, see <a href="https://www.fifa.com/en/articles/match-schedule-fixtures-results-teams-stadiums">FIFA’s official match schedule</a>.</p>
       <a href="#team" id="back" hidden>Back to the team filter ↑</a>

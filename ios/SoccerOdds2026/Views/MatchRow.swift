@@ -39,7 +39,7 @@ struct MatchRow: View {
 
             // Footer
             HStack {
-                Text("\(kickoffLabel)  ·  \(predictedScore) (\(predictedPct)%)")
+                Text("\(kickoffLabel) · Forecast \(predictedScore) (\(predictedPct)%)")
                     .font(.caption2)
                     .foregroundStyle(.secondary)
                 Spacer()
@@ -59,11 +59,12 @@ struct MatchRow: View {
     private func teamLabel(_ name: String, align: Alignment) -> some View {
         HStack(spacing: 6) {
             if align == .trailing {
-                Text(name).fontWeight(.semibold).lineLimit(1).minimumScaleFactor(0.7)
+                Text(TeamName.display(name)).fontWeight(.semibold).lineLimit(2).minimumScaleFactor(0.75)
+                    .multilineTextAlignment(.trailing)
                 FlagView(team: name)
             } else {
                 FlagView(team: name)
-                Text(name).fontWeight(.semibold).lineLimit(1).minimumScaleFactor(0.7)
+                Text(TeamName.display(name)).fontWeight(.semibold).lineLimit(2).minimumScaleFactor(0.75)
             }
         }
         .frame(maxWidth: .infinity, alignment: align)

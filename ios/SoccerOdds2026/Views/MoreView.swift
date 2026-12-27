@@ -7,7 +7,13 @@ struct MoreView: View {
     @State private var promotions = AppPromotions.makeStore()
     @Environment(ProStore.self) private var store
     @Environment(ConsentManager.self) private var consent
+    @Environment(\.scenePhase) private var scenePhase
     @State private var showPaywall = false
+    @State private var privacyRequested = false
+
+    private var mayPresentPrivacy: Bool {
+        privacyRequested && isActive && !showPaywall && scenePhase == .active && store.canStartRestore
+    }
 
     var body: some View {
         NavigationStack {
@@ -29,18 +35,24 @@ struct MoreView: View {
                     }
                 }
 
-                if let promotions {
+                if store.hasSettledFreeAccess, let promotions {
                     AppPromotionSection(store: promotions, viewport: isActive && !showPaywall ? viewport : .zero)
                 }
 
                 Section("Support") {
-                    Link(destination: URL(string: "https://soccer-odds-2026.vercel.app/privacy")!) {
+                    Link(destination: URL(string: "https://soccer-odds-2026.vercel.app/privacy.html")!) {
                         Label("Privacy Policy", systemImage: "hand.raised.fill")
                     }
-                    if consent.privacyOptionsRequired {
-                        Button { consent.presentPrivacyOptions() } label: {
+                    if consent.privacyOptionsRequired != false {
+                        Button { privacyRequested = true } label: {
                             Label("Ad Privacy Options", systemImage: "hand.raised.circle.fill")
                         }
+                        .disabled(privacyRequested || !consent.canOpenPrivacyOptions(for: store))
+                    }
+                    if consent.privacyOptionsUnavailable {
+                        Text("Ad privacy options are unavailable right now.")
+                            .font(.footnote)
+                            .foregroundStyle(.secondary)
                     }
                     Link(destination: URL(string: "https://www.begambleaware.org")!) {
                         Label("BeGambleAware.org", systemImage: "exclamationmark.shield.fill")
@@ -51,8 +63,14 @@ struct MoreView: View {
                 }
 
                 Section("About") {
-                    Label("Soccer Odds 2026 v2.0", systemImage: "soccerball")
-                    Text("Powered by a Poisson goal model and consensus bookmaker odds. Independent app, not affiliated with FIFA or any governing body.")
+                    Label("Soccer Odds 2026", systemImage: "soccerball")
+                    Text("Historical forecasts use a Poisson goal model and consensus odds. Soccer Odds 2026 is independent of all governing bodies.")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                    Text("This app offers no real-money gaming and accepts no bets. All information is for entertainment and informational purposes only.")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                    Text("Regulation scores come from the public-domain openfootball archive. They include stoppage time and exclude extra time and penalties.")
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 }
@@ -62,7 +80,14 @@ struct MoreView: View {
             .background(Theme.depthBase.ignoresSafeArea())
             .sheet(isPresented: $showPaywall) { PaywallView() }
             }
-            .promotionLifecycle(promotions, isActive: isActive && !showPaywall)
+            .promotionLifecycle(store.hasSettledFreeAccess ? promotions : nil,
+                                isActive: store.hasSettledFreeAccess && isActive && !showPaywall)
+            .task(id: mayPresentPrivacy) {
+                guard privacyRequested else { return }
+                defer { privacyRequested = false }
+                guard mayPresentPrivacy, consent.canOpenPrivacyOptions(for: store), !Task.isCancelled else { return }
+                await consent.presentPrivacyOptions()
+            }
         }
     }
 

@@ -1,0 +1,294 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "NSUserTrackingUsageDescription": {
+      "extractionState": "manual",
+      "generatesSymbol": false,
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "With your permission, activity across other companies’ apps and websites helps personalize ads in Soccer Odds 2026."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mit deiner Erlaubnis werden Aktivitäten in Apps und auf Websites anderer Unternehmen genutzt, um die Werbung in Soccer Odds 2026 zu personalisieren."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Con tu permiso, la actividad en apps y sitios web de otras empresas ayuda a personalizar los anuncios de Soccer Odds 2026."
+          }
+        },
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Con tu permiso, la actividad en apps y sitios web de otras empresas ayuda a personalizar los anuncios de Soccer Odds 2026."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avec votre accord, votre activité dans les apps et sur les sites web d’autres entreprises contribue à personnaliser les publicités dans Soccer Odds 2026."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Con il tuo consenso, l’attività su app e siti web di altre aziende aiuta a personalizzare gli annunci in Soccer Odds 2026."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Met je toestemming gebruiken we je activiteit in apps en op websites van andere bedrijven om advertenties in Soccer Odds 2026 te personaliseren."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Com a sua permissão, usamos sua atividade em apps e sites de outras empresas para personalizar os anúncios no Soccer Odds 2026."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Com a sua autorização, usamos a sua atividade em aplicações e sites de outras empresas para personalizar os anúncios no Soccer Odds 2026."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "許可いただくと、他社のアプリやWebサイトでのアクティビティをもとに、Soccer Odds 2026の広告をパーソナライズします。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "사용자가 허용하면 다른 회사의 앱과 웹사이트에서 이루어진 활동을 바탕으로 Soccer Odds 2026의 광고를 맞춤 설정합니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "经你允许，我们会根据你在其他公司的应用和网站上的活动，个性化显示 Soccer Odds 2026 中的广告。"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بإذنك، نستخدم نشاطك عبر تطبيقات الشركات الأخرى ومواقعها الإلكترونية لتخصيص الإعلانات في Soccer Odds 2026."
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Amb el teu permís, fem servir la teva activitat en apps i llocs web d’altres empreses per personalitzar els anuncis de Soccer Odds 2026."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Med din tilladelse bruges din aktivitet i andre virksomheders apps og på deres websteder til at tilpasse reklamerne i Soccer Odds 2026 til dig."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luvallasi toimintaasi muiden yritysten apeissa ja verkkosivustoilla käytetään Soccer Odds 2026 ‑apin mainosten räätälöintiin."
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avec votre autorisation, votre activité dans les apps et sur les sites Web d’autres entreprises sert à personnaliser les publicités dans Soccer Odds 2026."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ברשותך, נשתמש בפעילות שלך באפליקציות ובאתרים של חברות אחרות כדי להתאים לך אישית את הפרסומות ב־Soccer Odds 2026."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Med din tillatelse brukes aktiviteten din i andre selskapers apper og på nettstedene deres til å tilpasse annonsene i Soccer Odds 2026."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Med din tillåtelse används din aktivitet i andra företags appar och på deras webbplatser för att anpassa annonserna i Soccer Odds 2026 till dig."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nếu bạn cho phép, chúng tôi sẽ dùng thông tin về hoạt động của bạn trên các ứng dụng và trang web của các công ty khác để cá nhân hóa quảng cáo trong Soccer Odds 2026."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "經你允許，我們會根據你在其他公司的 App 和網站上的活動，在 Soccer Odds 2026 中顯示個人化廣告。"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Za Twoją zgodą aktywność w aplikacjach i witrynach innych firm pomoże dopasować reklamy w Soccer Odds 2026 do Twoich zainteresowań."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "S vaším svolením se k přizpůsobení reklam v aplikaci Soccer Odds 2026 využije vaše aktivita v aplikacích a na webech jiných společností."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "S vaším povolením sa vaša aktivita v aplikáciách a na webových stránkach iných spoločností použije na prispôsobenie reklám v aplikácii Soccer Odds 2026."
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Z vašim dovoljenjem se dejavnost v aplikacijah in na spletnih mestih drugih podjetij uporablja za prilagajanje oglasov v aplikaciji Soccer Odds 2026."
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uz vaše dopuštenje, vaša aktivnost u aplikacijama i na web-stranicama drugih tvrtki pomaže u prilagodbi oglasa u aplikaciji Soccer Odds 2026."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ha engedélyezed, a más vállalatok alkalmazásaiban és webhelyein végzett tevékenységed segít személyre szabni a hirdetéseket a Soccer Odds 2026 alkalmazásban."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cu permisiunea ta, activitatea din aplicațiile și de pe site-urile altor companii ajută la personalizarea reclamelor din Soccer Odds 2026."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Με την άδειά σου, η δραστηριότητά σου σε εφαρμογές και ιστότοπους άλλων εταιρειών βοηθά στην εξατομίκευση των διαφημίσεων στην εφαρμογή Soccer Odds 2026."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "З вашого дозволу дані про вашу активність у застосунках і на сайтах інших компаній допомагатимуть персоналізувати рекламу в Soccer Odds 2026."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "С вашего разрешения данные о ваших действиях в приложениях и на сайтах других компаний помогут персонализировать рекламу в Soccer Odds 2026."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İzin verirseniz diğer şirketlerin uygulamalarındaki ve web sitelerindeki etkinlikleriniz Soccer Odds 2026’daki reklamları kişiselleştirmeye yardımcı olur."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपकी अनुमति से, दूसरी कंपनियों के ऐप और वेबसाइटों पर आपकी गतिविधि का इस्तेमाल Soccer Odds 2026 में आपकी दिलचस्पी के हिसाब से विज्ञापन दिखाने के लिए किया जाता है।"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "আপনার অনুমতি পেলে অন্য কোম্পানির অ্যাপ ও ওয়েবসাইটে আপনার কার্যকলাপের তথ্য দিয়ে Soccer Odds 2026-এ আপনার আগ্রহ অনুযায়ী বিজ্ঞাপন দেখানো হয়।"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "તમારી મંજૂરીથી, અન્ય કંપનીઓની ઍપ અને વેબસાઇટ પરની તમારી પ્રવૃત્તિના આધારે Soccer Odds 2026માં તમારી રુચિ મુજબ જાહેરાતો બતાવવામાં આવે છે."
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ನಿಮ್ಮ ಅನುಮತಿಯೊಂದಿಗೆ, ಇತರ ಕಂಪನಿಗಳ ಆ್ಯಪ್‌ಗಳು ಮತ್ತು ವೆಬ್‌ಸೈಟ್‌ಗಳಲ್ಲಿನ ನಿಮ್ಮ ಚಟುವಟಿಕೆಯನ್ನು ಆಧರಿಸಿ Soccer Odds 2026 ನಲ್ಲಿ ನಿಮ್ಮ ಆಸಕ್ತಿಗೆ ತಕ್ಕ ಜಾಹೀರಾತುಗಳನ್ನು ತೋರಿಸಲಾಗುತ್ತದೆ."
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "നിങ്ങളുടെ അനുമതിയോടെ, മറ്റ് കമ്പനികളുടെ ആപ്പുകളിലും വെബ്സൈറ്റുകളിലുമുള്ള നിങ്ങളുടെ പ്രവർത്തനം ഉപയോഗിച്ച് Soccer Odds 2026ൽ നിങ്ങളുടെ താൽപര്യങ്ങൾക്ക് ഇണങ്ങുന്ന പരസ്യങ്ങൾ കാണിക്കുന്നു."
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "तुमच्या परवानगीने इतर कंपन्यांच्या ॲप्स आणि वेबसाइटवरील तुमच्या कृतींचा वापर Soccer Odds 2026 मध्ये तुमच्या आवडीनुसार जाहिराती दाखवण्यासाठी केला जातो."
+          }
+        },
+        "or": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ଆପଣଙ୍କ ଅନୁମତିରେ ଅନ୍ୟ କମ୍ପାନୀର ଆପ୍ ଓ ୱେବସାଇଟ୍‌ରେ ଆପଣଙ୍କ କାର୍ଯ୍ୟକଳାପ ଆଧାରରେ Soccer Odds 2026ରେ ଆପଣଙ୍କ ରୁଚି ଅନୁସାରେ ବିଜ୍ଞାପନ ଦେଖାଯାଏ।"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਤੁਹਾਡੀ ਇਜਾਜ਼ਤ ਨਾਲ, ਹੋਰ ਕੰਪਨੀਆਂ ਦੀਆਂ ਐਪਾਂ ਅਤੇ ਵੈੱਬਸਾਈਟਾਂ ’ਤੇ ਤੁਹਾਡੀ ਸਰਗਰਮੀ ਦੇ ਆਧਾਰ ’ਤੇ Soccer Odds 2026 ਵਿੱਚ ਤੁਹਾਡੀ ਪਸੰਦ ਮੁਤਾਬਕ ਇਸ਼ਤਿਹਾਰ ਦਿਖਾਏ ਜਾਂਦੇ ਹਨ।"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "உங்கள் அனுமதியுடன், பிற நிறுவனங்களின் செயலிகள் மற்றும் இணையதளங்களில் உங்கள் செயல்பாட்டைப் பயன்படுத்தி Soccer Odds 2026 இல் உங்களுக்கேற்ற விளம்பரங்களைக் காட்டலாம்."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "మీ అనుమతితో, ఇతర కంపెనీల యాప్‌లు, వెబ్‌సైట్లలో మీ కార్యకలాపాలను ఉపయోగించి Soccer Odds 2026లో మీ అభిరుచులకు తగిన ప్రకటనలు చూపవచ్చు."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "آپ کی اجازت سے دیگر کمپنیوں کی ایپس اور ویب سائٹس پر آپ کی سرگرمی کی مدد سے Soccer Odds 2026 میں آپ کی دلچسپی کے مطابق اشتہارات دکھائے جاتے ہیں۔"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dengan izin Anda, aktivitas Anda di aplikasi dan situs web perusahaan lain membantu menyesuaikan iklan di Soccer Odds 2026 dengan minat Anda."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dengan izin anda, aktiviti anda pada aplikasi dan laman web syarikat lain membantu kami menyesuaikan iklan dalam Soccer Odds 2026 mengikut minat anda."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "หากคุณอนุญาต เราจะใช้ข้อมูลกิจกรรมของคุณในแอปและเว็บไซต์ของบริษัทอื่นเพื่อปรับโฆษณาใน Soccer Odds 2026 ให้ตรงกับความสนใจของคุณ"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

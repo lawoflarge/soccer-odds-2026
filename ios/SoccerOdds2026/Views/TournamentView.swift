@@ -14,6 +14,10 @@ struct TournamentView: View {
                 if let sim = simulation {
                     VStack(spacing: Theme.s4) {
                         generatedAtBanner(sim.generatedAt, iterations: sim.iterations)
+                        Text("The model used simplified knockout pairings. When a game ended in a draw, each team had a 50% chance of advancing.")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                            .frame(maxWidth: .infinity, alignment: .leading)
                         winChanceList(sim.teams)
                         if let team = selectedTeam,
                            let ts = sim.teams.first(where: { $0.team == team }) {
@@ -37,7 +41,7 @@ struct TournamentView: View {
         HStack {
             Image(systemName: "cpu")
                 .foregroundStyle(Theme.gold)
-            Text("Monte Carlo · \(iterations / 1000)k simulations")
+            Text("Pre-tournament model · \(iterations) simulations")
                 .font(.caption)
                 .foregroundStyle(.secondary)
             Spacer()
@@ -78,10 +82,10 @@ struct TournamentView: View {
                     .foregroundStyle(.secondary)
                     .frame(width: 20, alignment: .trailing)
                 FlagView(team: ts.team)
-                Text(ts.team)
+                Text(TeamName.display(ts.team))
                     .font(.subheadline)
                     .frame(maxWidth: .infinity, alignment: .leading)
-                    .lineLimit(1)
+                    .lineLimit(2)
                 GeometryReader { geo in
                     let w = geo.size.width * CGFloat(ts.win / max(maxWin, 0.01))
                     ZStack(alignment: .leading) {
@@ -92,7 +96,7 @@ struct TournamentView: View {
                     }
                 }
                 .frame(width: 80, height: 14)
-                Text(String(format: "%.1f%%", ts.win))
+                Text(Pct.percent(ts.win, digits: 1))
                     .font(.caption.bold())
                     .monospacedDigit()
                     .foregroundStyle(rank <= 3 ? Theme.gold : .primary)
@@ -108,7 +112,7 @@ struct TournamentView: View {
         VStack(alignment: .leading, spacing: Theme.s3) {
             HStack {
                 FlagView(team: ts.team)
-                Text(ts.team).font(.headline)
+                Text(TeamName.display(ts.team)).font(.headline)
                 Spacer()
                 Text("Reach Probabilities").font(.caption).foregroundStyle(.secondary)
             }
@@ -147,7 +151,7 @@ struct TournamentView: View {
             ForEach(sims, id: \.team) { gs in
                 HStack {
                     FlagView(team: gs.team)
-                    Text(gs.team).font(.caption).frame(maxWidth: .infinity, alignment: .leading)
+                    Text(TeamName.display(gs.team)).font(.caption).frame(maxWidth: .infinity, alignment: .leading)
                     Text("Adv \(Pct.int(gs.advance))%")
                         .font(.caption2).monospacedDigit().foregroundStyle(Theme.accent)
                     Text("Win \(Pct.int(gs.winGroup))%")

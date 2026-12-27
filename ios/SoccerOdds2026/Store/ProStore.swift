@@ -1,6 +1,7 @@
 // ios/SoccerOdds2026/Store/ProStore.swift
 import StoreKit
 import Observation
+import Foundation
 
 /// On-device Pro-unlock state driven by StoreKit 2.
 /// Inject via .environment(proStore) in App.swift; read as @Environment(ProStore.self).
@@ -10,24 +11,62 @@ final class ProStore {
 
     // MARK: - Public interface
 
-    static let productID = "pro_unlock"
+    nonisolated static let productID = "pro_unlock"
 
     /// True when the user has a verified non-consumable entitlement for pro_unlock.
-    private(set) var isPro: Bool = false
+    var isPro: Bool { access == .active }
+
+    // Keep an outstanding request across paywall presentations. StoreKit
+    // delivers approval through Transaction.updates, sometimes much later.
+    @ObservationIgnored private let defaults: UserDefaults
+    private static let approvalKey = "proUnlock.awaitingApproval"
+    private(set) var isAwaitingApproval: Bool {
+        didSet {
+            defaults.set(isAwaitingApproval, forKey: Self.approvalKey)
+            canConfirmDecline = false
+        }
+    }
+    private(set) var canConfirmDecline = false
+    private var isPresentingPurchase = false
+    // The store outlives each individual paywall, including a dismissed one.
+    private var isRestoring = false
+    private var hasAccessResult = false
+    var canStartRestore: Bool { !isRestoring && !isPresentingPurchase }
+    var hasSettledFreeAccess: Bool {
+        hasAccessResult && access == .none && !isAwaitingApproval && canStartRestore
+    }
+    var canStartCheckout: Bool { hasSettledFreeAccess }
+    var checkoutNotice: String? {
+        if access == .unverified { return ProStoreError.verificationFailed.errorDescription }
+        if isAwaitingApproval { return String(localized: "Purchase pending. Use Restore after approval or denial.") }
+        return nil
+    }
 
     /// Loaded StoreKit products (populated by loadProducts()).
     var products: [Product] = []
 
     // MARK: - Private
 
-    private nonisolated(unsafe) var updatesTask: Task<Void, Never>?
+    @ObservationIgnored private nonisolated(unsafe) var updatesTask: Task<Void, Never>?
+    private var access: AccessStatus = .none
+    @ObservationIgnored private var accessRevision = 0
+
+    private func apply(_ value: AccessStatus) {
+        accessRevision += 1
+        hasAccessResult = true
+        if value == .active { isAwaitingApproval = false }
+        if value == .unverified { canConfirmDecline = false }
+        access = value
+    }
 
     // MARK: - Init / deinit
 
-    init() {
+    init(defaults: UserDefaults = .standard) {
+        self.defaults = defaults
+        isAwaitingApproval = defaults.bool(forKey: Self.approvalKey)
         updatesTask = observeTransactions()
         #if DEBUG
-        if ProcessInfo.processInfo.arguments.contains("-proUnlocked") { isPro = true }
+        if ProcessInfo.processInfo.arguments.contains("-proUnlocked") { apply(.active) }
         #endif
     }
 
@@ -48,54 +87,127 @@ final class ProStore {
 
     // MARK: - Purchase
 
-    /// Initiates purchase of pro_unlock. Throws on user cancellation or failure.
-    /// On success sets isPro = true immediately.
-    func purchase() async throws {
-        if products.isEmpty { await loadProducts() }
-        guard let product = products.first(where: { $0.id == Self.productID }) else {
+    enum PurchaseStatus { case priceLoaded, unlocked, pending, cancelled, inProgress }
+
+    /// Only buy the offer that was rendered when the user tapped. A tap on
+    /// Load price always needs a second, explicit tap to begin checkout.
+    func respond(to displayed: Product?) async throws -> PurchaseStatus {
+        guard !isPro else { return .unlocked }
+        guard access != .unverified else { throw ProStoreError.verificationFailed }
+        guard !isAwaitingApproval else { return .pending }
+        guard canStartCheckout else { return .inProgress }
+        guard let displayed else {
+            await loadProducts()
+            guard products.contains(where: { $0.id == Self.productID }) else {
+                throw ProStoreError.productNotFound
+            }
+            return .priceLoaded
+        }
+        guard displayed.id == Self.productID,
+              let product = products.first(where: { $0.id == Self.productID }),
+              product.price == displayed.price,
+              product.displayPrice == displayed.displayPrice,
+              product.priceFormatStyle.currencyCode == displayed.priceFormatStyle.currencyCode else {
             throw ProStoreError.productNotFound
         }
+        isPresentingPurchase = true
+        defer { isPresentingPurchase = false }
         let result = try await product.purchase()
         switch result {
         case .success(let verification):
             switch verification {
             case .verified(let transaction):
+                guard transaction.productID == Self.productID, transaction.revocationDate == nil else {
+                    if isPro { return .unlocked }
+                    apply(.unverified)
+                    throw ProStoreError.verificationFailed
+                }
+                apply(.active)
                 await transaction.finish()
-                isPro = true
+                return .unlocked
             case .unverified:
+                if isPro { return .unlocked }
+                apply(.unverified)
                 throw ProStoreError.verificationFailed
             }
         case .pending:
-            break // Deferred — isPro stays false until transaction completes via updates listener.
+            if isPro { return .unlocked }
+            isAwaitingApproval = true
+            guard access != .unverified else { throw ProStoreError.verificationFailed }
+            return .pending
         case .userCancelled:
-            break
+            return .cancelled
         @unknown default:
-            break
+            if isPro { return .unlocked }
+            apply(.unverified)
+            throw ProStoreError.verificationFailed
         }
     }
 
     // MARK: - Restore
 
     /// Forces an App Store sync and re-checks entitlements. Apple-required restore path.
-    func restore() async throws {
-        try await AppStore.sync()
-        await refreshEntitlements()
+    func restore(sync: () async throws -> Void = { try await AppStore.sync() }) async throws {
+        guard canStartRestore else { return }
+        isRestoring = true
+        defer { isRestoring = false }
+        canConfirmDecline = false
+        try await sync()
+        let status = await refreshEntitlements()
+        if status == .unverified { throw ProStoreError.verificationFailed }
+        // An empty sync alone cannot distinguish a pending request from a
+        // declined one. Only the person who saw the denial can clear it.
+        canConfirmDecline = hasAccessResult && isAwaitingApproval && status == .none
+    }
+
+    func clearDeclinedRequest() {
+        guard canConfirmDecline, hasAccessResult, canStartRestore, isAwaitingApproval, access == .none else { return }
+        isAwaitingApproval = false
     }
 
     // MARK: - Entitlement refresh
 
-    /// Iterates currentEntitlements to derive isPro. Safe to call on cold start.
-    func refreshEntitlements() async {
+    enum AccessStatus {
+        case none, unverified, active
+
+        mutating func record(productID: String, verified: Bool, revoked: Bool) {
+            guard productID == ProStore.productID, self != .active else { return }
+            if !verified { self = .unverified }
+            else if !revoked { self = .active }
+        }
+    }
+
+    @discardableResult
+    func refreshEntitlements() async -> AccessStatus {
         #if DEBUG
-        if ProcessInfo.processInfo.arguments.contains("-proUnlocked") { isPro = true; return }
+        if ProcessInfo.processInfo.arguments.contains("-proUnlocked") { apply(.active); return .active }
         #endif
-        var hasPro = false
+        return await refreshEntitlements(read: Self.currentAccess)
+    }
+
+    @discardableResult
+    func refreshEntitlements(read: () async -> AccessStatus) async -> AccessStatus {
+        // A later restore supersedes an older launch scan, even if the
+        // older scan completes first. Transaction updates invalidate both.
+        accessRevision += 1
+        hasAccessResult = false
+        let revision = accessRevision
+        let status = await read()
+        if revision == accessRevision { apply(status) }
+        return access
+    }
+
+    private static func currentAccess() async -> AccessStatus {
+        var status = AccessStatus.none
         for await result in Transaction.currentEntitlements {
-            if case .verified(let tx) = result, tx.productID == Self.productID {
-                hasPro = true
+            switch result {
+            case .verified(let tx):
+                status.record(productID: tx.productID, verified: true, revoked: tx.revocationDate != nil)
+            case .unverified(let tx, _):
+                status.record(productID: tx.productID, verified: false, revoked: false)
             }
         }
-        isPro = hasPro
+        return status
     }
 
     // MARK: - Transaction observer
@@ -106,10 +218,13 @@ final class ProStore {
         Task { [weak self] in
             for await result in Transaction.updates {
                 guard let self else { break }
-                if case .verified(let tx) = result, tx.productID == Self.productID {
+                switch result {
+                case .verified(let tx) where tx.productID == Self.productID:
+                    self.apply(tx.revocationDate == nil ? .active : .none)
                     await tx.finish()
-                    let active = tx.revocationDate == nil
-                    await MainActor.run { self.isPro = active }
+                case .unverified(let tx, _) where tx.productID == Self.productID && !self.isPro:
+                    self.apply(.unverified)
+                default: continue
                 }
             }
         }
@@ -118,7 +233,14 @@ final class ProStore {
 
 // MARK: - Errors
 
-enum ProStoreError: Error {
+enum ProStoreError: LocalizedError {
     case productNotFound
     case verificationFailed
+
+    var errorDescription: String? {
+        switch self {
+        case .productNotFound: String(localized: "The App Store price is unavailable. Try again later.")
+        case .verificationFailed: String(localized: "The purchase could not be verified. Try restoring it.")
+        }
+    }
 }

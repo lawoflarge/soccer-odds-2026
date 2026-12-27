@@ -6,21 +6,16 @@ import SwiftUI
 struct NumberTicker: View {
     let value: Double           // Prozentwert 0..100
     var decimals: Int = 0
-    var suffix: String = "%"
 
     @State private var displayed: Double = 0
 
     var body: some View {
-        Text(formatted(displayed))
+        Text(Pct.percent(displayed, digits: decimals))
             .font(.winPct)
             .monospacedDigit()
             .foregroundStyle(.primary)
             .onAppear { animate(to: value) }
             .onChange(of: value) { _, new in animate(to: new) }
-    }
-
-    private func formatted(_ v: Double) -> String {
-        String(format: "%.\(decimals)f", v) + suffix
     }
 
     private func animate(to target: Double) {

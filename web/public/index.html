@@ -203,7 +203,7 @@ footer .small{font-size:13px;margin-top:1rem;max-width:44rem}
    "name": "What is Soccer Odds 2026?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Soccer Odds 2026 is a free iPhone app that shows the betting market consensus for the matches of the 2026 World Cup. It reads the odds several bookmakers publish, removes the bookmaker margin, and turns what is left into fair win, draw and win probabilities, the likeliest scoreline and two goal markets. It takes no bets and it recommends none."
+    "text": "Soccer Odds 2026 is an independent iPhone app for comparing estimated match outcomes. The model uses bookmaker prices to estimate the chances of a home win, draw and away win. The app accepts no bets."
    }
   },
   {
@@ -211,7 +211,7 @@ footer .small{font-size:13px;margin-top:1rem;max-width:44rem}
    "name": "Where do the probabilities come from?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "From a scheduled job, not from the phone. Every six hours a job collects the head to head and the over/under 2.5 odds that several bookmakers publish for each fixture, converts each price into an implied probability, divides out the overround so the three outcomes add up to 100 percent again, and averages the result across the books. That average is the market consensus. A Poisson goal model with a Dixon-Coles low-score correction then turns the consensus into a full scoreline distribution."
+    "text": "Before each match, the model removed the bookmaker margin and averaged the resulting probabilities across bookmakers. It then used a Poisson model with a Dixon–Coles correction for low scores to estimate likely scorelines."
    }
   },
   {
@@ -219,7 +219,7 @@ footer .small{font-size:13px;margin-top:1rem;max-width:44rem}
    "name": "Is Soccer Odds 2026 a betting or gambling app?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "No. The app accepts no bets, offers no real-money gaming and links to no bookmaker. It displays probabilities derived from public odds, for entertainment and information. It is independent and is not affiliated with, endorsed by or connected to any soccer organization or governing body."
+    "text": "No. The app accepts no bets, offers no real-money gaming and has no links to bookmakers. It is independent of soccer organizations and governing bodies."
    }
   },
   {
@@ -232,18 +232,18 @@ footer .small{font-size:13px;margin-top:1rem;max-width:44rem}
   },
   {
    "@type": "Question",
-   "name": "What does the app show for each match?",
+   "name": "What does a match forecast include?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "The win, draw and win split after the margin has been removed, the likeliest scoreline, and two goal markets: the chance of three or more total goals and the chance that both teams score. The match screen adds expected goals for each side, more scoreline candidates and how the probabilities moved in the days before kick-off. A separate screen simulates the whole tournament ten thousand times."
+    "text": "Each forecast includes the chances of a home win, draw and away win, the most likely score, the chance of three or more goals and the chance that both teams score. Some of the detailed analysis in the app requires Pro."
    }
   },
   {
    "@type": "Question",
-   "name": "The 2026 tournament has been played. Does the app still list fixtures?",
+   "name": "Where can I see the 2026 forecasts now?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "The app reads a live feed that lists the matches bookmakers are currently pricing. The 2026 tournament ran from 11 June to 19 July 2026, so between tournaments that list is empty and the app says so on screen. The complete record of how the market rated all 104 matches, group by group and round by round, stays available on this site."
+    "text": "The 2026 tournament ran from June 11 to July 19. There are no upcoming games. If your app shows an empty schedule, use the match archive on this site to look up all 104 pregame estimates, download the scores and compare forecasts with results."
    }
   },
   {
@@ -251,7 +251,7 @@ footer .small{font-size:13px;margin-top:1rem;max-width:44rem}
    "name": "How accurate are the probabilities?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "No hit rate is claimed, because none has been measured and published. The numbers reflect the aggregated betting market, which is a well informed public signal, but a probability describes likelihood and not certainty. A match given a 90 percent chance still loses roughly one time in ten, and that is the model working as intended rather than failing."
+    "text": "The highest pregame probability picked the correct outcome in 64 of 104 matches (61.5%). We scored a home win, draw or away win after 90 minutes plus stoppage time. Extra time and penalties were excluded. The three-outcome Brier score was 0.500 on a scale from 0 to 2, where lower is better. These figures describe a single tournament."
    }
   }
  ]
@@ -313,10 +313,10 @@ footer .small{font-size:13px;margin-top:1rem;max-width:44rem}
   <div>
     <p class="eyebrow">World Cup 2026 · Match archive</p>
     <h1>How close <em>was it?</em></h1>
-    <p class="lede">Just <b>0.8 percentage points</b> separated Paraguay and Australia before kickoff. See how all 104 games looked before the first whistle.</p>
-    <a class="archive" href="/closest-world-cup-2026-matches.html">Find your team <span aria-hidden="true">↗</span></a>
+    <p class="lede">Just <b>0.8 percentage points</b> separated Paraguay and Australia before kickoff. The model picked the right outcome in 64 of 104 games. Check your team’s forecast.</p>
+    <a class="archive" href="/closest-world-cup-2026-matches.html">Look up a team <span aria-hidden="true">↗</span></a>
     <div class="cta"><a class="aso-badge" href="https://apps.apple.com/app/id6775278722?ct=hero&amp;mt=8&amp;pt=128877661" data-aso-cta="hero" aria-label="Download Soccer Odds 2026 on the App Store"><img src="/app-store-badge.svg" alt="Download on the App Store" width="165" height="55"></a>
-      <p class="cta-note">Free for iPhone. Tournament complete. New fixtures are currently unavailable.</p>
+      <p class="cta-note">Free for iPhone. The tournament has ended. The full archive is available here.</p>
     </div>
   </div>
   <figure class="pitch">
@@ -387,10 +387,10 @@ want to build it yourself, start with
 
 <section class="band"><div class="wrap">
 <p class="eyebrow">Method</p>
-<h2>How the numbers are made</h2>
+<h2>How we calculated the 2026 forecasts</h2>
 <ol class="steps">
-<li><b>Collect the prices.</b> A scheduled job asks an odds aggregator for the head to head and the
-over/under 2.5 market for every fixture, in decimal format, from the European books.</li>
+<li><b>Collect the prices.</b> During the tournament, we collected decimal odds from European bookmakers
+for each match result and for whether the teams would score more or less than 2.5 goals in total.</li>
 <li><b>Remove the margin.</b> Each price becomes an implied probability, which is one divided by the
 odds. Those three add up to more than one, and the excess is the bookmaker's cut. Dividing each by the
 sum takes the cut back out, which is the proportional method.</li>
@@ -400,16 +400,17 @@ match, so no single shop's opinion decides the result.</li>
 The win probability fixes how those goals split between the two sides. That gives one scoring rate per
 team.</li>
 <li><b>Build the grid.</b> Those rates produce a table of every scoreline from 0:0 to 8:8, corrected with
-the Dixon-Coles factor that lifts 0:0 and 1:1 and trims 1:0 and 0:1. Every market shown in the app is
-read off that one grid, so the numbers can never contradict each other.</li>
+the Dixon-Coles factor that lifts 0:0 and 1:1 and trims 1:0 and 0:1. We used that same grid
+to estimate the probabilities for each match.</li>
 </ol>
-<p>A scheduled job publishes the estimates. The iPhone app downloads and caches the data.</p>
+<p>During the tournament, a scheduled job published the estimates. The iPhone app downloaded and cached them.
+You can now compare the saved forecasts with the final scores in the archive below.</p>
 </div></section>
 
 <section><div class="wrap">
 <h2>The 2026 archive, on this site</h2>
 <div class="prose">
-<p><a href="/closest-world-cup-2026-matches.html">Compare all 104 pregame forecasts by team</a>. Each estimate uses the last archived sample before the kickoff time listed in that sample. The downloadable data includes both timestamps.</p>
+<p><a href="/closest-world-cup-2026-matches.html">Compare all 104 pregame forecasts by team</a>. We used the last estimate saved before the earliest scheduled kickoff we found for each game. <a href="/closest-world-cup-2026-matches.html#accuracy">Check the forecasts against the scores after 90 minutes</a>.</p>
 </div>
 <div class="links">
 <a href="/world-cup-2026-groups.html"><b>Groups A to L</b><span>The full draw, all 48 teams, and the
@@ -432,7 +433,7 @@ a ten thousand run simulation, taken the evening before the opening match.</span
 <hr class="rule">
 <section><div class="wrap">
 <h2 id="faq">Frequently asked questions</h2>
-<div class="faq"><h3>What is Soccer Odds 2026?</h3><p>Soccer Odds 2026 is a free iPhone app that shows the betting market consensus for the matches of the 2026 World Cup. It reads the odds several bookmakers publish, removes the bookmaker margin, and turns what is left into fair win, draw and win probabilities, the likeliest scoreline and two goal markets. It takes no bets and it recommends none.</p><h3>Where do the probabilities come from?</h3><p>From a scheduled job, not from the phone. Every six hours a job collects the head to head and the over/under 2.5 odds that several bookmakers publish for each fixture, converts each price into an implied probability, divides out the overround so the three outcomes add up to 100 percent again, and averages the result across the books. That average is the market consensus. A Poisson goal model with a Dixon-Coles low-score correction then turns the consensus into a full scoreline distribution.</p><h3>Is Soccer Odds 2026 a betting or gambling app?</h3><p>No. The app accepts no bets, offers no real money gaming and links to no bookmaker. It displays probabilities derived from public odds, for entertainment and information. It is independent and is not affiliated with, endorsed by or connected to any football organisation or governing body.</p><h3>Is Soccer Odds 2026 free?</h3><p>The download is free and there is no subscription. The free app is supported by ads through Google AdMob. There is one optional in-app purchase, called Pro Unlock, which is a single one-time payment that removes the ads and opens the deeper analysis screens. Nothing renews and no account is needed.</p><h3>What does the app show for each match?</h3><p>The win, draw and win split after the margin has been removed, the likeliest scoreline, and two goal markets: the chance of three or more total goals and the chance that both teams score. The match screen adds expected goals for each side, more scoreline candidates and how the probabilities moved in the days before kick-off. A separate screen simulates the whole tournament ten thousand times.</p><h3>The 2026 tournament has been played. Does the app still list fixtures?</h3><p>The app reads a live feed that lists the matches bookmakers are currently pricing. The 2026 tournament ran from 11 June to 19 July 2026, so between tournaments that list is empty and the app says so on screen. The complete record of how the market rated all 104 matches, group by group and round by round, stays available on this site.</p><h3>How accurate are the probabilities?</h3><p>No hit rate is claimed, because none has been measured and published. The numbers reflect the aggregated betting market, which is a well informed public signal, but a probability describes likelihood and not certainty. A match given a 90 percent chance still loses roughly one time in ten, and that is the model working as intended rather than failing.</p></div>
+<div class="faq"><h3>What is Soccer Odds 2026?</h3><p>Soccer Odds 2026 is an independent iPhone app for comparing estimated match outcomes. The model uses bookmaker prices to estimate the chances of a home win, draw and away win. The app accepts no bets.</p><h3>Where do the probabilities come from?</h3><p>Before each match, the model removed the bookmaker margin and averaged the resulting probabilities across bookmakers. It then used a Poisson model with a Dixon–Coles correction for low scores to estimate likely scorelines.</p><h3>Is Soccer Odds 2026 a betting or gambling app?</h3><p>No. The app accepts no bets, offers no real-money gaming and has no links to bookmakers. It is independent of soccer organizations and governing bodies.</p><h3>Is Soccer Odds 2026 free?</h3><p>The download is free and there is no subscription. The free app is supported by ads through Google AdMob. There is one optional in-app purchase, called Pro Unlock, which is a single one-time payment that removes the ads and opens the deeper analysis screens. Nothing renews and no account is needed.</p><h3>What does a match forecast include?</h3><p>Each forecast includes the chances of a home win, draw and away win, the most likely score, the chance of three or more goals and the chance that both teams score. Some of the detailed analysis in the app requires Pro.</p><h3>Where can I see the 2026 forecasts now?</h3><p>The 2026 tournament ran from June 11 to July 19. There are no upcoming games. If your app shows an empty schedule, use the match archive on this site to look up all 104 pregame estimates, download the scores and compare forecasts with results.</p><h3>How accurate are the probabilities?</h3><p>The highest pregame probability picked the correct outcome in 64 of 104 matches (61.5%). We scored a home win, draw or away win after 90 minutes plus stoppage time. Extra time and penalties were excluded. The three-outcome Brier score was 0.500 on a scale from 0 to 2, where lower is better. These figures describe a single tournament. <a href="/closest-world-cup-2026-matches.html#accuracy">Check all 104 scores and download the data</a>.</p></div>
 <div class="cta"><a class="aso-badge" href="https://apps.apple.com/app/id6775278722?ct=faq&amp;mt=8&amp;pt=128877661" data-aso-cta="faq" aria-label="Download Soccer Odds 2026 on the App Store"><img src="/app-store-badge.svg" alt="Download on the App Store" width="165" height="55" loading="lazy"></a></div>
 </div></section>
 </main>
