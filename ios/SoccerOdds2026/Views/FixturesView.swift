@@ -8,7 +8,17 @@ struct FixturesView: View {
     @State private var filter: Filter = .all
     @State private var path: [Match] = []
 
-    enum Filter: String, CaseIterable { case all = "All", today = "Today", myTeam = "My Team" }
+    enum Filter: CaseIterable, Hashable {
+        case all, close, myTeam
+
+        var title: String {
+            switch self {
+            case .all: String(localized: "All")
+            case .close: String(localized: "Close matchups")
+            case .myTeam: String(localized: "My Team")
+            }
+        }
+    }
 
     private static var isScreenshotMode: Bool {
         #if DEBUG
@@ -22,9 +32,7 @@ struct FixturesView: View {
         service.matches.filter { m in
             switch filter {
             case .all: return true
-            case .today:
-                guard let d = m.kickoffDate else { return false }
-                return Calendar.current.isDateInToday(d)
+            case .close: return m.isCloseMatch
             case .myTeam:
                 guard let t = favorites.favoriteTeam else { return false }
                 return m.teams.home == t || m.teams.away == t
@@ -33,9 +41,10 @@ struct FixturesView: View {
     }
 
     private var grouped: [(String, [Match])] {
-        let fmt = DateFormatter(); fmt.dateFormat = "EEE, d MMM"
+        let fmt = DateFormatter()
+        fmt.setLocalizedDateFormatFromTemplate("EEE d MMM y")
         let groups = Dictionary(grouping: filtered) { (m: Match) -> String in
-            guard let d = m.kickoffDate else { return "TBD" }
+            guard let d = m.kickoffDate else { return String(localized: "TBD") }
             return fmt.string(from: d)
         }
         return groups.sorted { ($0.value.first?.kickoff ?? "") < ($1.value.first?.kickoff ?? "") }
@@ -46,12 +55,35 @@ struct FixturesView: View {
             Group {
                 if service.matches.isEmpty {
                     ContentUnavailableView(
-                        "No predictions yet",
+                        "Match data unavailable",
                         systemImage: "soccerball",
-                        description: Text("Pull to refresh once the tournament odds are live.")
+                        description: Text("The 2026 tournament has ended. Try reopening the archive.")
                     )
+                } else if filtered.isEmpty {
+                    if filter == .myTeam {
+                        ContentUnavailableView(
+                            "No matches for this team",
+                            systemImage: "star",
+                            description: Text("Choose a team in My Team to see its games here.")
+                        )
+                    } else {
+                        ContentUnavailableView("No close matchups", systemImage: "soccerball")
+                    }
                 } else {
                     List {
+                        if service.isArchive {
+                            VStack(alignment: .leading, spacing: Theme.s2) {
+                                Label("Pregame forecasts", systemImage: "clock.arrow.circlepath")
+                                    .font(.headline)
+                                if filter == .close {
+                                    Text("The two teams’ win probabilities were less than five percentage points apart.")
+                                } else {
+                                    Text("Pick a forecast saved before scheduled kickoff. Open the match to reveal the score after 90 minutes.")
+                                }
+                            }
+                            .font(.subheadline)
+                            .listRowBackground(Color.clear)
+                        }
                         ForEach(grouped, id: \.0) { day, matches in
                             Section(day) {
                                 ForEach(matches) { m in
@@ -72,14 +104,13 @@ struct FixturesView: View {
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     Picker("Filter", selection: $filter) {
-                        ForEach(Filter.allCases, id: \.self) { Text($0.rawValue).tag($0) }
+                        ForEach(Filter.allCases, id: \.self) { Text($0.title).tag($0) }
                     }
                 }
             }
             .navigationDestination(for: Match.self) { MatchDetailView(match: $0) }
-            .refreshable { await service.refresh() }
             .safeAreaInset(edge: .bottom) {
-                if !store.isPro && consent.canRequestAds && !Self.isScreenshotMode {
+                if store.hasSettledFreeAccess && consent.canRequestAds && !Self.isScreenshotMode {
                     AdBannerView().frame(height: 50)
                 }
             }

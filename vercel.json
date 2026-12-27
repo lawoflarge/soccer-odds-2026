@@ -1,5 +1,8 @@
 {
   "outputDirectory": "web/public",
+  "redirects": [
+    { "source": "/privacy", "destination": "/privacy.html", "permanent": false }
+  ],
   "headers": [
     {
       "source": "/predictions.json",

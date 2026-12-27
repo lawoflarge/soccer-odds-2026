@@ -11,13 +11,19 @@ final class OddsHistoryService {
     private let url: URL
     private let session: URLSession
     private let cacheURL: URL
+    private let isArchive: Bool
 
-    init(url: URL = Config.oddsHistoryURL, session: URLSession = .shared) {
+    init(url: URL = Config.oddsHistoryURL, session: URLSession = .shared, archive: OddsHistory? = nil) {
+        self.isArchive = archive != nil
         self.url = url
         self.session = session
         let caches = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask)[0]
         self.cacheURL = caches.appendingPathComponent("odds_history.json")
-        loadFromCache()
+        if let archive {
+            history = archive
+        } else {
+            loadFromCache()
+        }
     }
 
     static func decode(_ data: Data) throws -> OddsHistory {
@@ -37,6 +43,7 @@ final class OddsHistoryService {
     }
 
     func refresh() async {
+        guard !isArchive else { return }
         #if DEBUG
         if ProcessInfo.processInfo.arguments.contains("-screenshotData") {
             if let u = Bundle.main.url(forResource: "sample-odds-history", withExtension: "json"),

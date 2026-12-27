@@ -24,10 +24,12 @@
 	<string>$(CROSS_PROMOTION_BASE_URL)</string>
 	<key>GADApplicationIdentifier</key>
 	<string>ca-app-pub-6563643868702361~1733904595</string>
+	<key>GADDelayAppMeasurementInit</key>
+	<true/>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
 	<key>NSUserTrackingUsageDescription</key>
-	<string>We use your data to show more relevant ads. This keeps the app free.</string>
+	<string>With your permission, activity across other companies’ apps and websites helps personalize ads in Soccer Odds 2026.</string>
 	<key>SKAdNetworkItems</key>
 	<array>
 		<dict>

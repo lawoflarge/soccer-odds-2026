@@ -1,5 +1,41 @@
 import Foundation
 
+/// Team identifiers stay stable in favorites, fixture lookups and the archive.
+enum TeamName {
+    static func display(_ id: String, bundle: Bundle = .main) -> String {
+        bundle.localizedString(forKey: id, value: id, table: "Teams")
+    }
+}
+
+/// A pregame archive for the completed tournament. It must stay separate from the live cache.
+struct TournamentArchive: Decodable {
+    let predictions: PredictionsFile
+    let simulation: TournamentSimulation
+    let history: OddsHistory
+    let trackRecord: TrackRecord
+
+    enum CodingKeys: String, CodingKey {
+        case predictions, simulation, history
+        case trackRecord = "track_record"
+    }
+
+    static let bundled: TournamentArchive? = {
+        guard let url = Bundle.main.url(forResource: "tournament-2026", withExtension: "json"),
+              let data = try? Data(contentsOf: url) else { return nil }
+        return load(data)
+    }()
+
+    static func load(_ data: Data) -> TournamentArchive? {
+        guard let archive = try? JSONDecoder().decode(Self.self, from: data) else { return nil }
+        let games = archive.predictions.matches
+        guard games.count == 104, archive.predictions.count == games.count,
+              archive.history.count == games.count, Set(games.map(\.id)) == Set(archive.history.keys),
+              games.allSatisfy({ $0.regulation != nil && $0.sampleDate != nil && archive.history[$0.id]?.isEmpty == false }),
+              archive.simulation.teams.count == 48, archive.trackRecord.settledMatches == games.count else { return nil }
+        return archive
+    }
+}
+
 struct PredictionsFile: Codable {
     let updated: String
     let count: Int
@@ -10,6 +46,8 @@ struct Match: Codable, Identifiable, Hashable {
     let id: String
     let teams: Teams
     let kickoff: String          // ISO 8601 UTC
+    let sampledAt: String?
+    let regulation: RegulationScore?
     let probs1x2: Probs1x2
     let topScores: [ScoreProb]
     let goalMarkets: GoalMarkets
@@ -21,7 +59,8 @@ struct Match: Codable, Identifiable, Hashable {
     let edge: MatchEdge?
 
     enum CodingKeys: String, CodingKey {
-        case id, teams, kickoff
+        case id, teams, kickoff, regulation
+        case sampledAt = "sampled_at"
         case probs1x2 = "probs_1x2"
         case topScores = "top_scores"
         case goalMarkets = "goal_markets"
@@ -31,6 +70,23 @@ struct Match: Codable, Identifiable, Hashable {
     }
 
     var kickoffDate: Date? { ISO8601DateFormatter().date(from: kickoff) }
+
+    var sampleDate: Date? {
+        guard let sampledAt else { return nil }
+        let formatter = ISO8601DateFormatter()
+        formatter.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
+        return formatter.date(from: sampledAt)
+    }
+
+    /// The published estimates are rounded to tenths of a percentage point.
+    var isCloseMatch: Bool {
+        abs((probs1x2.home * 10).rounded() - (probs1x2.away * 10).rounded()) < 50
+    }
+}
+
+struct RegulationScore: Codable, Hashable {
+    let home: Int
+    let away: Int
 }
 
 struct Teams: Codable, Hashable {

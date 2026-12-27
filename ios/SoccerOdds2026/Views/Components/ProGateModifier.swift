@@ -11,6 +11,7 @@ struct ProGateModifier: ViewModifier {
         let locked = !store.isPro
         content
             .blur(radius: locked ? 8 : 0)
+            .accessibilityHidden(locked)
             .overlay {
                 if locked {
                     ZStack {
@@ -30,6 +31,9 @@ struct ProGateModifier: ViewModifier {
                         .padding(Theme.s4)
                     }
                     .contentShape(Rectangle())
+                    .accessibilityElement(children: .combine)
+                    .accessibilityAddTraits(.isButton)
+                    .accessibilityAction { showPaywall = true }
                     .onTapGesture { showPaywall = true }
                 }
             }
@@ -56,6 +60,7 @@ struct ConditionalProGate: ViewModifier {
         let locked = index >= freeCount && !store.isPro
         content
             .blur(radius: locked ? 6 : 0)
+            .accessibilityHidden(locked)
             .overlay {
                 if locked {
                     RoundedRectangle(cornerRadius: 8)
@@ -65,6 +70,10 @@ struct ConditionalProGate: ViewModifier {
                                 .foregroundStyle(Theme.gold)
                         }
                         .contentShape(Rectangle())
+                        .accessibilityElement(children: .ignore)
+                        .accessibilityLabel("Unlock with Soccer Odds Pro")
+                        .accessibilityAddTraits(.isButton)
+                        .accessibilityAction { showPaywall = true }
                         .onTapGesture { showPaywall = true }
                 }
             }

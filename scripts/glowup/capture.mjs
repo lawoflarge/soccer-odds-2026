@@ -5,7 +5,7 @@
 // harness launch arguments to grab clean, device-less app screens at native
 // 1320x2868 into ./screens:
 //
-//   -screenshotData  load bundled deterministic demo data (sample-*.json)
+//   -screenshotData  uses the bundled archive and suppresses ads in debug captures
 //   -proUnlocked     unlock Pro  ⇒  no ad banner + Pro features visible
 //   -tab N           jump to a tab (0 Fixtures · 1 Tournament · 2 My Team · 3 More)
 //   -openFirst       on Fixtures, push the first match's detail view

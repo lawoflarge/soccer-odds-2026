@@ -11,13 +11,19 @@ final class SimulationService {
     private let url: URL
     private let session: URLSession
     private let cacheURL: URL
+    private let isArchive: Bool
 
-    init(url: URL = Config.simulationURL, session: URLSession = .shared) {
+    init(url: URL = Config.simulationURL, session: URLSession = .shared, archive: TournamentSimulation? = nil) {
+        self.isArchive = archive != nil
         self.url = url
         self.session = session
         let caches = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask)[0]
         self.cacheURL = caches.appendingPathComponent("simulation.json")
-        loadFromCache()
+        if let archive {
+            simulation = archive
+        } else {
+            loadFromCache()
+        }
     }
 
     static func decode(_ data: Data) throws -> TournamentSimulation {
@@ -37,6 +43,7 @@ final class SimulationService {
     }
 
     func refresh() async {
+        guard !isArchive else { return }
         #if DEBUG
         if ProcessInfo.processInfo.arguments.contains("-screenshotData") {
             if let u = Bundle.main.url(forResource: "sample-simulation", withExtension: "json"),

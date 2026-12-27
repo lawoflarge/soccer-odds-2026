@@ -8,7 +8,9 @@ struct MyTeamView: View {
     @Environment(ProStore.self) private var store
 
     private var allTeams: [String] {
-        Set(service.matches.flatMap { [$0.teams.home, $0.teams.away] }).sorted()
+        Set(service.matches.flatMap { [$0.teams.home, $0.teams.away] }).sorted {
+            TeamName.display($0).localizedStandardCompare(TeamName.display($1)) == .orderedAscending
+        }
     }
 
     private var teamMatches: [Match] {
@@ -54,12 +56,12 @@ struct MyTeamView: View {
         VStack(spacing: Theme.s2) {
             HStack {
                 FlagView(team: ts.team).font(.title)
-                Text(ts.team).font(.title2.bold())
+                Text(TeamName.display(ts.team)).font(.title2.bold())
             }
-            Text("Title Chance")
+            Text("Pre-tournament title chance")
                 .font(.caption)
                 .foregroundStyle(.secondary)
-            NumberTicker(value: ts.win)
+            NumberTicker(value: ts.win, decimals: 1)
                 .foregroundStyle(Theme.gold)
         }
         .frame(maxWidth: .infinity)
@@ -71,7 +73,7 @@ struct MyTeamView: View {
     // MARK: - Pro: Reach-Funnel
     private func reachFunnelCard(_ ts: TeamSim) -> some View {
         VStack(alignment: .leading, spacing: Theme.s3) {
-            Text("Tournament Path").font(.subheadline.bold())
+            Text("Simulated tournament path").font(.subheadline.bold())
             ReachFunnel(rounds: [
                 ("R32", ts.reach["r32"] ?? 0),
                 ("R16", ts.reach["r16"] ?? 0),
@@ -89,20 +91,22 @@ struct MyTeamView: View {
     // MARK: - Free: Match-Liste
     private var matchList: some View {
         VStack(spacing: Theme.s2) {
-            HStack {
-                FlagView(team: favorites.favoriteTeam!)
-                Text(favorites.favoriteTeam!).font(.headline)
-                Spacer()
-                Button("Change") { favorites.favoriteTeam = nil }
-                    .font(.subheadline)
-                    .foregroundStyle(Theme.accent)
+            if let team = favorites.favoriteTeam {
+                HStack {
+                    FlagView(team: team)
+                    Text(TeamName.display(team)).font(.headline)
+                    Spacer()
+                    Button("Change") { favorites.favoriteTeam = nil }
+                        .font(.subheadline)
+                        .foregroundStyle(Theme.accent)
+                }
             }
             ForEach(teamMatches) { m in
                 NavigationLink(value: m) { MatchRow(match: m) }
                     .buttonStyle(.plain)
             }
             if teamMatches.isEmpty {
-                ContentUnavailableView("No upcoming matches", systemImage: "calendar.badge.clock")
+                ContentUnavailableView("No games in this archive", systemImage: "calendar.badge.clock")
             }
         }
     }
@@ -110,7 +114,7 @@ struct MyTeamView: View {
     private var teamPicker: some View {
         List(allTeams, id: \.self) { team in
             Button { favorites.favoriteTeam = team } label: {
-                HStack { FlagView(team: team); Text(team); Spacer() }
+                HStack { FlagView(team: team); Text(TeamName.display(team)); Spacer() }
             }
         }
         .overlay {

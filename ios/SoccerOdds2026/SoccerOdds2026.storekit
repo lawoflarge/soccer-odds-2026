@@ -1,6 +1,7 @@
 {
   "identifier" : "SoccerOdds2026",
-  "nonConsumableProducts" : [
+  "nonRenewingSubscriptions" : [],
+  "products" : [
     {
       "displayPrice" : "4.99",
       "familyShareable" : false,
@@ -24,11 +25,12 @@
   ],
   "settings" : {
     "_failTransactionsEnabled" : false,
-    "_storefront" : "DEU",
-    "_storeKitVersion" : "2"
+    "_locale" : "de_DE",
+    "_storefront" : "DEU"
   },
+  "subscriptionGroups" : [],
   "version" : {
-    "major" : 2,
+    "major" : 4,
     "minor" : 0
   }
 }

@@ -25,6 +25,22 @@ struct MatchDetailView: View {
         ScrollView {
             VStack(spacing: Theme.s4) {
                 heroCard
+                if let score = match.regulation {
+                    DisclosureGroup("Reveal the 90-minute score") {
+                        VStack(spacing: Theme.s2) {
+                            Text("\(TeamName.display(match.teams.home)) \(score.home) – \(score.away) \(TeamName.display(match.teams.away))")
+                                .font(.headline)
+                                .multilineTextAlignment(.center)
+                            Text("Includes stoppage time. Extra time and penalties are excluded.")
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                                .multilineTextAlignment(.center)
+                        }
+                        .padding(.top, Theme.s2)
+                    }
+                    .padding(Theme.s4)
+                    .liquidCard()
+                }
                 prob1x2Card
                 proSectionEdge
                 proSectionSparkline
@@ -36,12 +52,12 @@ struct MatchDetailView: View {
             }
             .padding(Theme.s4)
         }
-        .navigationTitle("\(match.teams.home) – \(match.teams.away)")
+        .navigationTitle("\(TeamName.display(match.teams.home)) – \(TeamName.display(match.teams.away))")
         .navigationBarTitleDisplayMode(.inline)
         .background(Theme.depthBase.ignoresSafeArea())
         .onDisappear {
             guard !Self.isScreenshotMode else { return }
-            if !store.isPro && consent.canRequestAds && gate.canShowInterstitial {
+            if store.hasSettledFreeAccess && consent.canRequestAds && interstitial.isReady && gate.canShowInterstitial {
                 gate.recordInterstitial()
                 interstitial.present { }
             }
@@ -64,7 +80,7 @@ struct MatchDetailView: View {
                     VStack {
                         FlagView(team: match.teams.home)
                             .font(.system(size: 40))
-                        Text(match.teams.home)
+                        Text(TeamName.display(match.teams.home))
                             .font(.headline)
                             .multilineTextAlignment(.center)
                             .lineLimit(2)
@@ -76,11 +92,11 @@ struct MatchDetailView: View {
                         Text((match.topScores.first?.score ?? "--").replacingOccurrences(of: ":", with: " : "))
                             .font(.heroScore)
                             .monospacedDigit()
-                        Text("most likely")
+                        Text("forecast")
                             .font(.caption2)
                             .foregroundStyle(.secondary)
                         if let pct = match.topScores.first?.pct {
-                            Text(String(format: "%.1f%%", pct))
+                            Text(Pct.percent(pct, digits: 1))
                                 .font(.caption)
                                 .foregroundStyle(Theme.accent)
                                 .monospacedDigit()
@@ -91,7 +107,7 @@ struct MatchDetailView: View {
                     VStack {
                         FlagView(team: match.teams.away)
                             .font(.system(size: 40))
-                        Text(match.teams.away)
+                        Text(TeamName.display(match.teams.away))
                             .font(.headline)
                             .multilineTextAlignment(.center)
                             .lineLimit(2)
@@ -101,7 +117,12 @@ struct MatchDetailView: View {
 
                 // Kickoff + Venue
                 if let d = match.kickoffDate {
-                    Text(d.formatted(date: .abbreviated, time: .shortened))
+                    Text("Scheduled kickoff · \(d.formatted(date: .abbreviated, time: .shortened))")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+                if let sample = match.sampleDate {
+                    Text("Estimated \(sample.formatted(date: .abbreviated, time: .shortened))")
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 }
@@ -135,7 +156,7 @@ struct MatchDetailView: View {
         .liquidCard()
     }
 
-    private func probRow(_ label: String, _ value: Double, _ color: Color) -> some View {
+    private func probRow(_ label: LocalizedStringKey, _ value: Double, _ color: Color) -> some View {
         HStack(spacing: Theme.s2) {
             Circle().fill(color).frame(width: 8, height: 8)
             Text(label).font(.caption)
@@ -151,9 +172,9 @@ struct MatchDetailView: View {
     private var proSectionEdge: some View {
         if let edge = match.edge {
             VStack(alignment: .leading, spacing: Theme.s2) {
-                Text("Value Edge").font(.subheadline.bold())
+                Text("Pregame odds comparison").font(.subheadline.bold())
                 EdgeBadge(edge: edge)
-                Text("Fair model vs. best available odds.")
+                Text("The percentage estimates a theoretical return using the consensus probability and highest quoted odds. It does not show a win probability or an actual return.")
                     .font(.caption2).foregroundStyle(.secondary)
             }
             .padding(Theme.s4)
@@ -182,7 +203,7 @@ struct MatchDetailView: View {
                 HStack {
                     Text(s.score).monospacedDigit().font(.body.weight(.medium))
                     Spacer()
-                    Text(String(format: "%.1f%%", s.pct))
+                    Text(Pct.percent(s.pct, digits: 1))
                         .font(.caption.bold()).monospacedDigit()
                         .foregroundStyle(Theme.accent)
                 }
@@ -223,11 +244,11 @@ struct MatchDetailView: View {
 
     private func xgPill(_ team: String, _ value: Double) -> some View {
         VStack(spacing: 4) {
-            Text(String(format: "%.2f", value))
+            Text(value, format: .number.precision(.fractionLength(2)))
                 .font(.title2.bold())
                 .monospacedDigit()
                 .foregroundStyle(Theme.accent)
-            Text(team).font(.caption).foregroundStyle(.secondary).lineLimit(1)
+            Text(TeamName.display(team)).font(.caption).foregroundStyle(.secondary).lineLimit(2)
         }
     }
 
@@ -245,7 +266,7 @@ struct MatchDetailView: View {
                     HStack {
                         Text(s.score).monospacedDigit()
                         Spacer()
-                        Text(String(format: "%.1f%%", s.pct))
+                        Text(Pct.percent(s.pct, digits: 1))
                             .font(.caption.bold()).monospacedDigit()
                     }
                     .font(.caption)
@@ -257,7 +278,7 @@ struct MatchDetailView: View {
         }
     }
 
-    private func marketRow(_ label: String, _ value: Double) -> some View {
+    private func marketRow(_ label: LocalizedStringKey, _ value: Double) -> some View {
         HStack {
             Text(label).font(.subheadline)
             Spacer()
@@ -268,7 +289,7 @@ struct MatchDetailView: View {
     }
 
     private var disclaimer: some View {
-        Text("Based on bookmaker consensus · for entertainment only.")
+        Text("Pregame estimates cover regulation and stoppage time. Extra time and penalties are excluded. For entertainment only.")
             .font(.caption2).foregroundStyle(.secondary)
             .frame(maxWidth: .infinity, alignment: .center)
             .padding(.bottom, Theme.s4)

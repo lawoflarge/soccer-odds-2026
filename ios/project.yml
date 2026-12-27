@@ -40,7 +40,8 @@ targets:
         UISupportedInterfaceOrientations:
           - UIInterfaceOrientationPortrait
         GADApplicationIdentifier: ca-app-pub-6563643868702361~1733904595
-        NSUserTrackingUsageDescription: "We use your data to show more relevant ads. This keeps the app free."
+        NSUserTrackingUsageDescription: "With your permission, activity across other companies’ apps and websites helps personalize ads in Soccer Odds 2026."
+        GADDelayAppMeasurementInit: true
         ITSAppUsesNonExemptEncryption: false
         SKAdNetworkItems:
           - SKAdNetworkIdentifier: cstr6suwn9.skadnetwork
@@ -114,16 +115,11 @@ targets:
     type: bundle.unit-test
     platform: iOS
     sources:
+      # Decoder tests own stable fixtures, including an older match with no extension fields.
       - path: SoccerOdds2026Tests
       - path: SoccerOdds2026/Resources/sample-predictions.json
         buildPhase: resources
-      - path: SoccerOdds2026/Resources/sample-predictions-ext.json
-        buildPhase: resources
-      - path: SoccerOdds2026/Resources/sample-simulation.json
-        buildPhase: resources
       - path: SoccerOdds2026/Resources/sample-track-record.json
-        buildPhase: resources
-      - path: SoccerOdds2026/Resources/sample-odds-history.json
         buildPhase: resources
       - path: SoccerOdds2026/SoccerOdds2026.storekit
         buildPhase: resources

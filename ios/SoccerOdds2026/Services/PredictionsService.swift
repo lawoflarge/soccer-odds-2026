@@ -10,13 +10,20 @@ final class PredictionsService: ObservableObject {
     private let url: URL
     private let session: URLSession
     private let cacheURL: URL
+    let isArchive: Bool
 
-    init(url: URL = Config.predictionsURL, session: URLSession = .shared) {
+    init(url: URL = Config.predictionsURL, session: URLSession = .shared, archive: PredictionsFile? = nil) {
+        self.isArchive = archive != nil
         self.url = url
         self.session = session
         let caches = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask)[0]
         self.cacheURL = caches.appendingPathComponent("predictions.json")
-        loadFromCache()
+        if let archive {
+            matches = archive.matches
+            lastUpdated = archive.updated
+        } else {
+            loadFromCache()
+        }
     }
 
     static func decode(_ data: Data) throws -> PredictionsFile {
@@ -40,6 +47,7 @@ final class PredictionsService: ObservableObject {
 
     /// Fetch the live feed; on failure keep cached data and surface a message.
     func refresh() async {
+        guard !isArchive else { return }
         #if DEBUG
         if ProcessInfo.processInfo.arguments.contains("-screenshotData") {
             if let u = Bundle.main.url(forResource: "sample-predictions-ext", withExtension: "json"),
