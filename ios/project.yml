@@ -129,3 +129,16 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.lawoflarge.worldcup2026oddsTests
         CODE_SIGNING_ALLOWED: "NO"
+  SoccerOdds2026UITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: SoccerOdds2026UITests
+    dependencies:
+      - target: SoccerOdds2026
+    settings:
+      base:
+        TARGETED_DEVICE_FAMILY: "1"
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: com.lawoflarge.worldcup2026odds.uitests
+        TEST_TARGET_NAME: SoccerOdds2026

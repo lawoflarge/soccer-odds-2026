@@ -67,6 +67,7 @@
 		C8169413026FF1599C86C722 /* NumberTicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C29F6A9F189A62ABEC36B32 /* NumberTicker.swift */; };
 		CA8BD13DE66E803826586B06 /* PhaseTag.swift in Sources */ = {isa = PBXBuildFile; fileRef = 85B238DE0475BED0059F9831 /* PhaseTag.swift */; };
 		CBE45FDE3A9A157DE5FFE0D4 /* sample-predictions.json in Resources */ = {isa = PBXBuildFile; fileRef = CCFD8F74505FFB4361E9A7D3 /* sample-predictions.json */; };
+		D85D127E1658EE92FA9AA0B7 /* ArchiveAccessTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51F50816399E42F755E29646 /* ArchiveAccessTests.swift */; };
 		E0B9502AB1D2A7DF2D3D70D6 /* SimulationDecodingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3CFB8EC9B2BC8534513F223A /* SimulationDecodingTests.swift */; };
 		E268AC7FD83016CB67F748EB /* FavoriteStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F81B53C2611FDCD06DEA778 /* FavoriteStore.swift */; };
 		E376B7469A020B8454C96CF5 /* sample-odds-history.json in Resources */ = {isa = PBXBuildFile; fileRef = C6D35CF564830EF601C901A4 /* sample-odds-history.json */; };
@@ -84,6 +85,13 @@
 
 /* Begin PBXContainerItemProxy section */
 		0EDBE15CBACFED241843E754 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 6CA35BDA31AB420C8E6823F6 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = C9E6BBB32DE825D349A9097E;
+			remoteInfo = SoccerOdds2026;
+		};
+		DD31701F405A324F0276936E /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 6CA35BDA31AB420C8E6823F6 /* Project object */;
 			proxyType = 1;
@@ -116,6 +124,7 @@
 		40295BA7D0A5994FF5D6324C /* DonutChart.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DonutChart.swift; sourceTree = "<group>"; };
 		42850BCE7E4C35CEA638B670 /* SimulationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SimulationService.swift; sourceTree = "<group>"; };
 		4D7D1A2CFE109475F25C8D12 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		51F50816399E42F755E29646 /* ArchiveAccessTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArchiveAccessTests.swift; sourceTree = "<group>"; };
 		53D7E97093C87B6A0DE27A89 /* TrackRecord.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrackRecord.swift; sourceTree = "<group>"; };
 		5546523E3B0407C97967560F /* FixturesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FixturesView.swift; sourceTree = "<group>"; };
 		5642033C0A828278F124C07E /* Prediction.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Prediction.swift; sourceTree = "<group>"; };
@@ -131,6 +140,7 @@
 		8AED1460D908C0CB365BB93F /* SoccerOdds2026.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = SoccerOdds2026.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		90DFF36D3AB0A6F87F430A0D /* AnimatedProbBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnimatedProbBar.swift; sourceTree = "<group>"; };
 		9475D6670EED40596FB09EE3 /* TrackRecordDecodingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrackRecordDecodingTests.swift; sourceTree = "<group>"; };
+		95F9560B710FFA24A54478E3 /* SoccerOdds2026UITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = SoccerOdds2026UITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		9E006D440944091589BDEDF2 /* InterstitialAdManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InterstitialAdManager.swift; sourceTree = "<group>"; };
 		9F81B53C2611FDCD06DEA778 /* FavoriteStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoriteStore.swift; sourceTree = "<group>"; };
 		A0653042E386AA5E680A9E28 /* PaywallView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaywallView.swift; sourceTree = "<group>"; };
@@ -217,6 +227,7 @@
 			children = (
 				4B8E25E107A8630A227B695A /* SoccerOdds2026 */,
 				C236D2457008521FFEA98265 /* SoccerOdds2026Tests */,
+				7784712A920EF049B0F6A635 /* SoccerOdds2026UITests */,
 				8AB7C2424D17A89238C3C96D /* Products */,
 			);
 			sourceTree = "<group>";
@@ -301,11 +312,20 @@
 			path = Theme;
 			sourceTree = "<group>";
 		};
+		7784712A920EF049B0F6A635 /* SoccerOdds2026UITests */ = {
+			isa = PBXGroup;
+			children = (
+				51F50816399E42F755E29646 /* ArchiveAccessTests.swift */,
+			);
+			path = SoccerOdds2026UITests;
+			sourceTree = "<group>";
+		};
 		8AB7C2424D17A89238C3C96D /* Products */ = {
 			isa = PBXGroup;
 			children = (
 				8AED1460D908C0CB365BB93F /* SoccerOdds2026.app */,
 				E02C894C21CDA156BF89A0A4 /* SoccerOdds2026Tests.xctest */,
+				95F9560B710FFA24A54478E3 /* SoccerOdds2026UITests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -353,6 +373,24 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		338881CA9B1117CC3746CAF1 /* SoccerOdds2026UITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 94BDE2F8D6C0ED26DD03AC76 /* Build configuration list for PBXNativeTarget "SoccerOdds2026UITests" */;
+			buildPhases = (
+				E0797B32EF02BC8293CD5939 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				83592D7577968EC207B5EE53 /* PBXTargetDependency */,
+			);
+			name = SoccerOdds2026UITests;
+			packageProductDependencies = (
+			);
+			productName = SoccerOdds2026UITests;
+			productReference = 95F9560B710FFA24A54478E3 /* SoccerOdds2026UITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
 		C8CF9B5463524D4C79A67557 /* SoccerOdds2026Tests */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 9C9505E47DBC6F9514F128EF /* Build configuration list for PBXNativeTarget "SoccerOdds2026Tests" */;
@@ -404,6 +442,9 @@
 				BuildIndependentTargetsInParallel = YES;
 				LastUpgradeCheck = 1430;
 				TargetAttributes = {
+					338881CA9B1117CC3746CAF1 = {
+						TestTargetID = C9E6BBB32DE825D349A9097E;
+					};
 				};
 			};
 			buildConfigurationList = C2CF3CBF2A7E241C549D81EC /* Build configuration list for PBXProject "SoccerOdds2026" */;
@@ -473,6 +514,7 @@
 			targets = (
 				C9E6BBB32DE825D349A9097E /* SoccerOdds2026 */,
 				C8CF9B5463524D4C79A67557 /* SoccerOdds2026Tests */,
+				338881CA9B1117CC3746CAF1 /* SoccerOdds2026UITests */,
 			);
 		};
 /* End PBXProject section */
@@ -578,9 +620,22 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		E0797B32EF02BC8293CD5939 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D85D127E1658EE92FA9AA0B7 /* ArchiveAccessTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
+		83592D7577968EC207B5EE53 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = C9E6BBB32DE825D349A9097E /* SoccerOdds2026 */;
+			targetProxy = DD31701F405A324F0276936E /* PBXContainerItemProxy */;
+		};
 		A2F51A29DF548317A904DD97 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			target = C9E6BBB32DE825D349A9097E /* SoccerOdds2026 */;
@@ -604,6 +659,23 @@
 				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Debug;
+		};
+		50491A00BC29584C5AE08988 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.lawoflarge.worldcup2026odds.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_TARGET_NAME = SoccerOdds2026;
+			};
+			name = Release;
 		};
 		507CC711CE9A4FAC78CD03DC /* Release */ = {
 			isa = XCBuildConfiguration;
@@ -636,6 +708,23 @@
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/SoccerOdds2026.app/SoccerOdds2026";
+			};
+			name = Debug;
+		};
+		9E4A03B258161E7AB68F7030 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.lawoflarge.worldcup2026odds.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_TARGET_NAME = SoccerOdds2026;
 			};
 			name = Debug;
 		};
@@ -788,6 +877,15 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		94BDE2F8D6C0ED26DD03AC76 /* Build configuration list for PBXNativeTarget "SoccerOdds2026UITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				9E4A03B258161E7AB68F7030 /* Debug */,
+				50491A00BC29584C5AE08988 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
 		9C9505E47DBC6F9514F128EF /* Build configuration list for PBXNativeTarget "SoccerOdds2026Tests" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (

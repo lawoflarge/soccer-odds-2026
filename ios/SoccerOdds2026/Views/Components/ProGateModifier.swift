@@ -1,6 +1,36 @@
 // ios/SoccerOdds2026/Views/Components/ProGateModifier.swift
 import SwiftUI
 
+/// One named upgrade after the free content, without rendering paid data underneath.
+struct ProFeatureButton: View {
+    let feature: LocalizedStringKey
+    @State private var showPaywall = false
+
+    var body: some View {
+        Button { showPaywall = true } label: {
+            HStack(spacing: Theme.s3) {
+                Image(systemName: "lock.fill")
+                    .foregroundStyle(Theme.gold)
+                VStack(alignment: .leading, spacing: Theme.s1) {
+                    Text(feature).font(.subheadline.bold())
+                    Text("Unlock with Soccer Odds Pro")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+                .multilineTextAlignment(.leading)
+                Spacer()
+                Image(systemName: "chevron.forward")
+                    .foregroundStyle(.secondary)
+            }
+            .padding(Theme.s4)
+            .liquidCard()
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .sheet(isPresented: $showPaywall) { PaywallView() }
+    }
+}
+
 /// Blendet Pro-Inhalte aus und fordert zum Kauf auf, solange isPro=false.
 /// Nutzung: anyView.lockedIfNotPro()
 struct ProGateModifier: ViewModifier {
