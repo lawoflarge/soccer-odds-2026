@@ -33,13 +33,14 @@ struct MyTeamView: View {
                 } else {
                     ScrollView {
                         VStack(spacing: Theme.s4) {
-                            // Pro: Titel-Chance + Funnel
-                            if let ts = teamSim {
+                            if store.isPro, let ts = teamSim {
                                 titleChanceCard(ts)
                                 reachFunnelCard(ts)
                             }
-                            // Free: Matches
                             matchList
+                            if !store.isPro, teamSim != nil {
+                                ProFeatureButton(feature: "Simulated tournament path")
+                            }
                         }
                         .padding(Theme.s4)
                     }
@@ -67,7 +68,6 @@ struct MyTeamView: View {
         .frame(maxWidth: .infinity)
         .padding(Theme.s5)
         .liquidCard()
-        .lockedIfNotPro()
     }
 
     // MARK: - Pro: Reach-Funnel
@@ -85,7 +85,6 @@ struct MyTeamView: View {
         }
         .padding(Theme.s4)
         .liquidCard()
-        .lockedIfNotPro()
     }
 
     // MARK: - Free: Match-Liste

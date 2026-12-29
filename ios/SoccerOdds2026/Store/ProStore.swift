@@ -64,6 +64,13 @@ final class ProStore {
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
         isAwaitingApproval = defaults.bool(forKey: Self.approvalKey)
+        #if DEBUG
+        // Offline fixtures must never observe purchases or clear a pending approval.
+        if ProcessInfo.processInfo.arguments.contains("-screenshotData") {
+            if ProcessInfo.processInfo.arguments.contains("-proUnlocked") { access = .active }
+            return
+        }
+        #endif
         updatesTask = observeTransactions()
         #if DEBUG
         if ProcessInfo.processInfo.arguments.contains("-proUnlocked") { apply(.active) }

@@ -42,12 +42,18 @@ struct MatchDetailView: View {
                     .liquidCard()
                 }
                 prob1x2Card
-                proSectionEdge
-                proSectionSparkline
+                if store.isPro {
+                    proSectionEdge
+                    proSectionSparkline
+                }
                 topScoresCard
                 goalMarketsCard
-                proSectionXG
-                proSectionExtMarkets
+                if store.isPro {
+                    proSectionXG
+                    proSectionExtMarkets
+                } else {
+                    ProFeatureButton(feature: match.xg == nil ? "Odds history" : "Expected goals")
+                }
                 disclaimer
             }
             .padding(Theme.s4)
@@ -179,7 +185,6 @@ struct MatchDetailView: View {
             }
             .padding(Theme.s4)
             .liquidCard()
-            .lockedIfNotPro()
         }
     }
 
@@ -192,7 +197,6 @@ struct MatchDetailView: View {
         }
         .padding(Theme.s4)
         .liquidCard()
-        .lockedIfNotPro()
     }
 
     // MARK: - Top Scores
@@ -238,7 +242,6 @@ struct MatchDetailView: View {
             }
             .padding(Theme.s4)
             .liquidCard()
-            .lockedIfNotPro()
         }
     }
 
@@ -274,7 +277,6 @@ struct MatchDetailView: View {
             }
             .padding(Theme.s4)
             .liquidCard()
-            .lockedIfNotPro()
         }
     }
 
