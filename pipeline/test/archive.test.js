@@ -15,6 +15,34 @@ test("the original app's privacy link still reaches the policy shipped with the 
   assert.match(read("../../web/public/privacy.html"), /<title>[^<]*privacy/i);
 });
 
+test("support directs empty schedules to the completed tournament archive", () => {
+  const support = read("../../web/public/support.html");
+  const url = "/closest-world-cup-2026-matches.html";
+  assert.ok(support.includes('href="' + url + '"'));
+  assert.doesNotMatch(support, /pull to refresh|as bookmakers publish/i);
+  const page = read("../../web/public" + url);
+  assert.match(page, /<select\b[^>]*id="team"/);
+  assert.match(page, /All 48 teams/);
+  assert.match(page, /id="accuracy"/);
+});
+
+test("each team filter row shows the regulation score for that match", () => {
+  const page = read("../../web/public/closest-world-cup-2026-matches.html");
+  const [, ...scores] = read("../../web/public/regulation-2026.csv").trim().split(/\r?\n/);
+  const expected = scores.map((line) => {
+    const [home, away, kickoff, , a, b] = line.split(",");
+    return [home, away, kickoff.slice(0, 10), a + "–" + b].join("|");
+  });
+  const actual = [...page.matchAll(/<th scope="row">([^]*?)<\/th>/g)].map(([, row]) => {
+    const teams = [...row.matchAll(/<span>([^<]+)<\/span>/g)].map(([, team]) => team.replaceAll("&amp;", "&"));
+    const date = row.match(/\d{4}-\d{2}-\d{2}/)?.[0];
+    const score = row.match(/90 min (\d+–\d+)/)?.[1];
+    return [...teams, date, score].join("|");
+  });
+  assert.equal(new Set(expected).size, 104);
+  assert.deepEqual(actual.sort(), expected.sort());
+});
+
 test("the app's pregame snapshots match all published estimates and precede the scheduled kickoffs", () => {
   const { predictions, history } = archive();
   const [, ...rows] = read("../../web/public/world-cup-2026-pregame.csv").trim().split(/\r?\n/);
