@@ -6,6 +6,6 @@
   "engines": { "node": ">=18" },
   "scripts": {
     "test": "node --test",
-    "build": "node src/buildPredictions.js"
+    "build": "node src/publishArchive.js"
   }
 }

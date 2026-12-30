@@ -1,23 +1,16 @@
 # Soccer Odds 2026
 
-Market-consensus match predictions for the 2026 tournament: a free iOS app backed by a zero-cost data pipeline.
+Explore the pregame forecasts for all 104 matches of the completed 2026 tournament.
 
-For each match the app shows what the betting market expects: win/draw/win probabilities, the most likely scorelines, and goal markets (Over/Under 2.5, both teams to score), derived from aggregated bookmaker odds. Built to help people make smarter predictions in their friends' prediction pools, and to follow how their favorite team is likely to perform.
+The app shows how likely each team was to win, the chance of a draw, likely scores and goal estimates. The website compares each forecast with the result after 90 minutes plus stoppage time.
 
-> **Independent app.** Not affiliated with, endorsed by, or connected to any football organisation or governing body. For entertainment and information only: no betting, no real-money gaming.
+> **Independent app.** Soccer Odds 2026 has no affiliation with any soccer governing body. It offers information and entertainment only. It accepts no bets.
 
 ## How it works
 
-```
-GitHub Actions (every 6h)
-  → fetch bookmaker odds (The Odds API, region eu, markets h2h + totals)
-  → devig to a fair consensus, calibrate a Poisson/Dixon-Coles goal model
-  → write web/public/predictions.json
-Vercel (static)  → serves predictions.json over CDN
-iOS app (SwiftUI) → loads + caches the JSON, renders predictions, AdMob
-```
+The tournament ended on July 19, 2026. The odds provider's upcoming schedule is now empty. Older iPhones replace the whole fixture list with each successful response, even an empty one.
 
-All odds-fetching and probability math happens **once, centrally** in the scheduled job: never on the device. Running cost is **0 €** regardless of downloads (strict free-tier budget: ~240 of 500 monthly API credits).
+The public feeds come from the reviewed [tournament archive](ios/SoccerOdds2026/Resources/tournament-2026.json). Each forecast keeps its original sample time. The tournament simulation predates the opening game. The scorecard covers all 104 regulation results. The historical modeling code is still available in `pipeline/src`.
 
 ## Repository layout
 
@@ -26,43 +19,42 @@ pipeline/   Node (ESM) data pipeline — devig, Poisson/Dixon-Coles, JSON build 
 web/        Static Vercel host for predictions.json
 ios/        SwiftUI app (see docs/superpowers/plans/*-ios-app.md)
 docs/       Design spec + implementation plans
-.github/    Actions cron that refreshes predictions every 6h
+.github/    Existing Actions workflow to publish changes to the static files
 ```
 
 ## `predictions.json` schema
 
 ```jsonc
 {
-  "updated": "2026-06-01T00:00:00Z",   // ISO 8601 UTC
+  "updated": "2026-07-19T13:13:37.337Z",   // Last pregame sample across all matches
   "count": 104,
   "matches": [
     {
       "id": "evt_...",
-      "teams": { "home": "Mexico", "away": "Poland" },
+      "teams": { "home": "Mexico", "away": "South Africa" },
+      "sampled_at": "2026-06-11T15:57:33.878Z",
       "kickoff": "2026-06-11T19:00:00Z",
-      "probs_1x2": { "home": 48.3, "draw": 27.4, "away": 24.3 },
-      "top_scores": [ { "score": "1:1", "pct": 13.1 } ],
-      "goal_markets": { "over_under_2_5": 47.4, "btts": 51.4 }
+      "probs_1x2": { "home": 67.8, "draw": 22.3, "away": 9.9 },
+      "top_scores": [ { "score": "1:0", "pct": 15.5 } ],
+      "goal_markets": { "over_under_2_5": 44.1, "btts": 37.7 }
     }
   ]
 }
 ```
 
-## Pipeline: develop
+## Build and verify the four public feeds
 
 ```bash
 cd pipeline
-node --test                       # run the unit suite (no deps, Node 18+)
-ODDS_API_KEY=<key> npm run build  # live build -> web/public/predictions.json
+npm run build
+node --test
 ```
 
-Get a free key at <https://the-odds-api.com/>.
+The build requires Node 18 or later and runs offline. It verifies the archive before writing the four public files. If the archive changes, verify the estimates, release times, results and public fields before updating the checksum in `pipeline/src/publishArchive.js`.
 
 ## Status
 
-- ✅ Data pipeline core: implemented, unit-tested, reviewed
-- ✅ Live feed: served at <https://soccer-odds-2026.vercel.app/predictions.json> (CORS-enabled), refreshed every 6h by GitHub Actions
-- ⏳ iOS app: planned (`docs/superpowers/plans/`)
+Vercel serves [the match feed](https://soccer-odds-2026.vercel.app/predictions.json), odds history, simulation and scorecard as static JSON. The app can cache them for offline use.
 
 ## License
 

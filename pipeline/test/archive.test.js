@@ -2,11 +2,28 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
+import { isDeepStrictEqual } from "node:util";
 import { phaseForDate, groupForTeam } from "../src/tournament.js";
 import { computeTrackRecord } from "../src/trackRecord.js";
 
 const read = (file) => readFileSync(new URL(file, import.meta.url), "utf8");
 const archive = () => JSON.parse(read("../../ios/SoccerOdds2026/Resources/tournament-2026.json"));
+
+test("the public fixture feed gives older iPhones all 104 original pregame forecasts", () => {
+  const feed = JSON.parse(read("../../web/public/predictions.json"));
+  assert.equal(feed.matches.length, 104);
+  assert.ok(isDeepStrictEqual(feed, archive().predictions));
+});
+
+test("the public odds history stops at each match's last pregame sample", () => {
+  const series = JSON.parse(read("../../web/public/odds_history.json"));
+  assert.ok(isDeepStrictEqual(series, archive().history));
+});
+
+test("the public tournament simulation preserves the pre-tournament draw", () => {
+  const simulation = JSON.parse(read("../../web/public/simulation.json"));
+  assert.ok(isDeepStrictEqual(simulation, archive().simulation));
+});
 
 test("the original app's privacy link still reaches the policy shipped with the site", () => {
   const { redirects } = JSON.parse(read("../../vercel.json"));
@@ -19,6 +36,8 @@ test("support directs empty schedules to the completed tournament archive", () =
   const support = read("../../web/public/support.html");
   const url = "/closest-world-cup-2026-matches.html";
   assert.ok(support.includes('href="' + url + '"'));
+  assert.match(support, /<strong>All<\/strong>/);
+  assert.ok(support.includes("Today"));
   assert.doesNotMatch(support, /pull to refresh|as bookmakers publish/i);
   const page = read("../../web/public" + url);
   assert.match(page, /<select\b[^>]*id="team"/);
